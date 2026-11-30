@@ -9,28 +9,18 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
     <title>Home</title>
 </head>
 
 <body>
-    <header class="cabecalho">
-        <img src="imgs/logo.png" alt="Logo Cacau Royale">
-        <nav class="menu">
-            <a href="#" class="ativo">Início</a>
-            <a href="#">Sobre</a>
-            <a href="#">Festividades</a>
-            <a href="#">Compras</a>
-        </nav>
-        <div class="icones">
-            <img src="imgs/login.png" alt="Login">
-            <img src="imgs/carrinho.png" alt="Carrinho">
-        </div>
-    </header>
+    <?php include "./view/header.php"?>
      
     <div class="hero">
         <div class="img-principal">
-            <img src="imgs/Img.png" alt="">
+            <img src="imagens/Img.png" alt="">
         </div>
         <div class="text-principal">
             <h3 class="fonte-nunito">Chocolate que vira memória</h3>
@@ -54,27 +44,27 @@
 
         <div class="itens-favs">
             <div class="item-1">
-                <img src="imgs/choco-1.png" alt="">
+                <img src="imagens/choco-1.png" alt="">
                 <h3>Artesanais</h3>
                 <h2>Macarrons - Tradicionais</h2>
                 <h3>R$ 29,99</h3>
-                <button class="add-carrinho">Adicionar ao carrinho <img src="imgs/carrinho.png" alt=""></button>
+                <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
             </div>
 
             <div class="item-2">
-                <img src="imgs/choco-2.png" alt="">
+                <img src="imagens/choco-2.png" alt="">
                 <h3>Bombons</h3>
                 <h2>Caixa Chocolate - Presente</h2>
                 <h3>R$ 49,99</h3>
-                <button class="add-carrinho">Adicionar ao carrinho <img src="imgs/carrinho.png" alt=""></button>
+                <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
             </div>
 
             <div class="item-3">
-                <img src="imgs/choco-3.png" alt="">
+                <img src="imagens/choco-3.png" alt="">
                 <h3>Tabletes</h3>
                 <h2>Tablete - Floresta Negra</h2>
                 <h3>R$ 39,99</h3>
-                <button class="add-carrinho">Adicionar ao carrinho <img src="imgs/carrinho.png" alt=""></button>
+                <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
             </div>
         </div>
     </div>
@@ -92,61 +82,7 @@
             dia mais doce.”</h1>
     </div>
 
-    <footer class="rodape">
-
-        <div class="conteudo-rodape">
-
-            <div class="marca-rodape">
-
-                <h1>Cacau Royale</h1>
-
-                <h3>UM MIMO EM CADA CHOCOLATE</h3>
-
-                <p>
-                    Chocolate autorais feitos para transformar momentos em memórias.
-                </p>
-
-            </div>
-
-            <div class="links-rodape">
-
-                <h3>DESCOBRA</h3>
-
-                <a href="#">Início</a>
-                <a href="#">Sobre nós</a>
-                <a href="#">Festividades</a>
-                <a href="#">Compras</a>
-
-            </div>
-
-            <div class="atendimento-rodape">
-
-                <h3>ATENDIMENTOS</h3>
-
-                <p>Seg - Sex, 9h às 18h</p>
-                <p>(16) 992506-1908</p>
-                <a href="#">Fale com a gente</a>
-                <a href="#">Encontre uma loja</a>
-
-            </div>
-
-        </div>
-
-        <div class="final-rodape">
-
-            <p>© 2025 CACAU ROYALE</p>
-
-            <div class="politicas-rodape">
-                <a href="#">PRIVACIDADE</a>
-                <span>-</span>
-                <a href="#">TERMOS</a>
-                <span>-</span>
-                <a href="#">COOKIES</a>
-            </div>
-
-        </div>
-
-    </footer>
+    <?php include "./view/footer.php"?>
 </body>
 
 </html>

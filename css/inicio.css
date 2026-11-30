@@ -252,7 +252,7 @@ p #321810
 }
 
 .banner {
-    background-image: url("/imgs/banner-natal.png");
+    background-image: url("/imagens/banner-natal.png");
     background-size: cover;
     background-position: center;
     height: 500px;
@@ -292,7 +292,7 @@ p #321810
 }
 
 .frase {
-    background-image: url("/imgs/fundo-estrelas.png");
+    background-image: url("/imagens/fundo-estrelas.png");
     background-size: cover;
     background-position: center;
     width: 100%;

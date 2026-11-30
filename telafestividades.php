@@ -5,25 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Festividades - Cacau Royale</title>
-    <link rel="stylesheet" href="festividades.css">
+    <link rel="stylesheet" href="css/festividades.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
-    <div class="frete">
-        Frete grátis nas compras acima de R$ 249
-    </div>
-    <header class="cabecalho">
-        <img src="imagens/logo.png" alt="">
-        <nav class="menu">
-            <a href="#">Início</a>
-            <a href="#">Sobre</a>
-            <a href="#">Festividades</a>
-            <a href="#">Compras</a>
-        </nav>
-        <div class="icones">
-            <img src="imagens/login.png" alt="">
-            <img src="imagens/carrinho.png" alt="">
-        </div>
-    </header>
+    
+    <?php include "./view/header.php"?>
 
     <div class="comeco">
 
@@ -144,58 +132,7 @@
 
     </div>
 
+    <?php include "./view/footer.php"?>
+
 </body>
-
-<footer class="rodape">
-
-    <div class="conteudo-rodape">
-
-        <div class="marca-rodape">
-
-            <h1>Cacau Royale</h1>
-
-            <h3>UM MIMO EM CADA CHOCOLATE</h3>
-
-            <p>
-                Chocolate autorais feitos para transformar momentos em memórias.
-            </p>
-
-        </div>
-
-        <div class="links-rodape">
-
-            <h3>DESCOBRA</h3>
-
-            <a href="#">Início</a>
-            <a href="#">Sobre nós</a>
-            <a href="#">Festividades</a>
-            <a href="#">Compras</a>
-
-        </div>
-
-        <div class="atendimento-rodape">
-
-            <h3>ATENDIMENTOS</h3>
-
-            <p>Seg - Sex, 9h às 18h</p>
-            <p>(16) 992506-1908</p>
-            <a href="#">Fale com a gente</a>
-            <a href="#">Encontre uma loja</a>
-
-        </div>
-
-    </div>
-
-    <div class="final-rodape">
-
-        <p>© 2025 CACAU ROYALE</p>
-
-        <div class="politicas-rodape">
-            <a href="#">PRIVACIDADE</a>
-            <span>-</span>
-            <a href="#">TERMOS</a>
-            <span>-</span>
-            <a href="#">COOKIES</a>
-        </div>
-    </footer>
 </html>

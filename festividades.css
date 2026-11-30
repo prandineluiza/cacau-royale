@@ -1,0 +1,347 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+}
+
+.frete{
+    background-color: #26110C;
+    color: #B99053;
+    font-size: 13px;
+    text-align: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 500;
+    padding: 10px;
+}
+
+.cabecalho{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F7F1E8;
+    img{
+        width: 200px;
+        margin-top: 10px;
+        margin-left: 50px;
+    }
+    a{
+        color: #26110C;
+        font-weight:500;
+        letter-spacing: 2px;
+        font-size: 14px;
+        &:hover{
+            color: #B99053;
+        }
+    }
+   
+}
+
+.icones{
+    margin-right: 40px;
+    img{
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+}
+
+.menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;  
+    position: absolute;
+    top: 10%;
+    left: 35%;
+     
+}
+
+.menu a.ativo {
+    color: #c58b36;
+}
+
+.comeco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 85px;
+    padding: 35px 20px;
+}
+
+.comeco img {
+    width: 350px;
+    height: 450px;
+    object-fit: cover;
+}
+
+.comeco p {
+    width: 500px;
+    font-size: 23px;
+}
+
+.descricao {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.descricao h4 {
+    color: #A66B38;
+    font-size: 20px;
+}
+
+.descricao h2 {
+    font-size: 30px;
+}
+
+.meio {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+    padding-bottom: 30px;
+}
+
+.meio h3 {
+    color: #A66B38;
+    font-size: 22px;
+}
+
+.meio hr{
+    width: 98%;
+    margin: 20px auto;
+    border: none;
+    height: 0.5px;
+    background-color: #333;
+}
+
+.fotos {
+    display: flex;
+    justify-content: center;
+    gap: 65px;
+}
+
+.produto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+}
+
+.produto img {
+    width: 350px;
+    height: 450px;
+    object-fit: cover;
+    filter: brightness(50%);
+}
+
+.produto button {
+    width: 350px;
+    height: 25px;
+    cursor: pointer;
+    background-color: #EAE2D5;
+    border: solid 0.5px rgba(11, 11, 11, 0.175);
+}
+
+.texto {
+    position: absolute;
+    top: 79%;
+    color: white;
+    text-align: left;
+    padding-left: 18px;
+    width: 100%;
+}
+
+.texto h2 {
+    font-size: 25px;
+    font-weight: 200;
+}
+
+.texto p {
+    font-size: 15px;
+}
+
+.final {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    gap: 3px;
+    text-align: left;
+    padding: 30px;
+    background-color: #EAE2D5;
+    width: 100%;
+}
+
+.final h3 {
+    color: #A66B38;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.final h1 {
+    font-size: 45px;
+}
+
+.fotografias {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 25px;
+}
+
+.produtos {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.produtos img {
+    margin-top: 15px;
+    width: 300px;
+    height: 350px;
+    object-fit: cover;
+    filter: brightness(50%);
+    transition: 0.8s;
+}
+
+.produtos:hover img {
+    filter: brightness(100%);
+}
+
+.produtos button {
+    width: 300px;
+    height: 25px;
+    cursor: pointer;
+    background-color: #EAE2D5;
+    border: solid 0.5px rgba(11, 11, 11, 0.175);
+}
+
+.frase {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    color: white;
+    text-align: left;
+    padding-left: 5px;
+    width: 100%;
+}
+
+.frase h2 {
+    margin-top: 15px;
+    display: flex;
+    font-size: 15px;
+    font-family: 'Bodoni Moda', serif;
+    background-color: rgba(237, 238, 239, 0.512);
+    width: 180px;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+}
+
+.produtos h4 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.rodape {
+    background-color: #28110c;
+    color: #e8d5bd;
+    padding: 45px 3%;
+    margin-top: 40px;
+}
+
+
+.conteudo-rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+.marca-rodape {
+    width: 40%;
+}
+
+.marca-rodape h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: #c58a58;
+}
+
+.marca-rodape h3 {
+    font-size: 8px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #c58a58;
+    border-top: 1px solid #8d6347;
+    text-align: center;
+    width: 240px;
+    padding-top: 5px;
+}
+
+.marca-rodape p {
+    font-size: 11px;
+    color: #967d69;
+    margin-top: 28px;
+}
+
+
+.links-rodape,
+.atendimento-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.links-rodape h3,
+.atendimento-rodape h3 {
+    color: #c58a58;
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.links-rodape a,
+.atendimento-rodape a {
+    color: #e8d5bd;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.atendimento-rodape p {
+    font-size: 13px;
+}
+
+
+.final-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 75px;
+    padding: 0 30px;
+}
+
+.final-rodape p {
+    font-size: 12px;
+    color: white;
+}
+
+.politicas-rodape {
+    display: flex;
+    gap: 5px;
+}
+
+.politicas-rodape a,
+.politicas-rodape span {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+}

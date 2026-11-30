@@ -87,6 +87,7 @@ header{
 .colunas{
     background-color: #FBECD8;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     padding: 25px;
     border: solid 1px #00000080;
@@ -105,7 +106,7 @@ header{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px;
+    padding: 20px 25px;
     border: solid 1px #00000080;
 }
 
@@ -131,6 +132,11 @@ header{
     display: flex;
     align-items: center;
     gap: 35px;
+    h2{
+        font-weight: lighter;
+        font-size: 25px;
+        text-align: center;
+    }
     .pd-atv{
         background-color: #BF905D;
         color: #26110C;

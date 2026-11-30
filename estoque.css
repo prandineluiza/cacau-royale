@@ -13,6 +13,11 @@ header{
     display: flex;
     align-items: center;
     justify-content: space-around;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #26110C;
+    font-weight: 500;
+    letter-spacing: 2px;
+    font-size: 14px;
     .ativada{
         color: #B99053;
     }
@@ -28,10 +33,10 @@ header{
     a{
         color: #2E1A14;
         text-decoration: none;
-        transition: 0.5s;
         &:hover{
-            color: #B99053;
-        }
+        transform: scale(1.0);
+        transition: 0.3;
+    }
     }
     .adm{
         display: flex;
@@ -43,7 +48,8 @@ header{
             justify-content: center;
             padding: 12px;
             width: 50px;
-            height: 10px;
+            height: 3px;
+            text-align: center;
             background-color: #fff;
             border: solid 1px #00000080;
             border-radius: 30px;
@@ -64,7 +70,8 @@ header{
     margin-top: 80px;
     margin-left: 80px;
     h1{
-        font-size: 40px;
+        font-size: 50px;
+        font-family: "Cormorant Garamond", serif;
     }
     h4{
         font-weight: 200;
@@ -77,6 +84,7 @@ hr{
     height: 0.9px;
     width: 98%;
     margin-top: 130px;
+    
     
 }
 
@@ -251,12 +259,27 @@ input[type="range"]::-moz-range-thumb {
 
 /* Etiqueta */
 
-.status {
+.status-baixo {
     position: absolute;
     right: 15px;
     top: 2px;
 
     background-color: #efa7a9;
+    color: #555;
+
+    padding: 4px 16px;
+
+    border-radius: 20px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+.status-alto {
+    position: absolute;
+    right: 15px;
+    top: 2px;
+
+    background-color: #67c775;
     color: #555;
 
     padding: 4px 16px;
@@ -274,9 +297,9 @@ input[type="range"]::-moz-range-thumb {
     margin: 35px 0 20px;
 }
 
-.barra-container input {
-    width: 100%;
-    height: 8px;
+.barra-container-baixo input {
+    width: 475px;
+    height: 3px;
 
     appearance: none;
     -webkit-appearance: none;
@@ -286,6 +309,20 @@ input[type="range"]::-moz-range-thumb {
 
     cursor: pointer;
 }
+
+.barra-container-alto input {
+    width: 475px;
+    height: 3px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #9dd1a4;
+    border: 1px solid #555;
+
+    cursor: pointer;
+}
+
 
 /* Parte inferior */
 
@@ -470,7 +507,7 @@ input[type="range"]::-moz-range-thumb {
     }
 
     .produto-rodape{
-        padding: 10px 4px 0;
+        padding: 16px 4px 0;
     }
 }
 .lista-estoque{

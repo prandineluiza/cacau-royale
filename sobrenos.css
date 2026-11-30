@@ -1,0 +1,459 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.frete{
+    background-color: #26110C;
+    color: #B99053;
+    font-size: 13px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-weight: 500;
+    padding: 10px;
+}
+
+.cabecalho{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F7F1E8;
+    padding: 10px 50px;
+}
+
+.cabecalho img{
+    width: 200px;
+    margin-top: 10px;
+}
+
+.cabecalho a{
+    color: #26110C;
+    font-weight: 500;
+    letter-spacing: 2px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.cabecalho a:hover{
+    color: #B99053;
+}
+
+.icones{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icones img{
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+    font-family: system-ui, sans-serif;
+    .sobre{
+    color: hsl(36, 57%, 49%);
+}
+
+}
+
+
+.sobre-nos,
+.nossa-essencia {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: 1150px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 70px 0;
+    gap: 110px;
+}
+
+.img-equipe,
+.img-criacao {
+    width: 340px;
+    flex-shrink: 0;
+}
+
+.img-equipe img,
+.img-criacao img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.historia,
+.conteudo-essencia {
+    flex: 1;
+    max-width: 560px;
+}
+
+/* PRIMEIRA SEÇÃO - TEXTOS */
+.historia h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: #382018;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.historia h3 {
+    color: #b96a35;
+    font-size: 15px;
+    font-weight: normal;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+}
+
+.texto-historia {
+    color: #7c7268;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    line-height: 1.38;
+    max-width: 470px;
+    text-align: left;
+}
+
+.texto-historia p {
+    margin-bottom: 0;
+}
+
+/* DIVISÓRIA */
+hr {
+    border: none;
+    border-top: 1px solid #d8cec4;
+    max-width: 1250px;
+    width: 94%;
+    margin: 0 auto;
+}
+
+/* SEGUNDA SEÇÃO - TEXTOS */
+.conteudo-essencia h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: #382018;
+    line-height: 1.22;
+    margin-bottom: 42px;
+    max-width: 530px;
+}
+
+.texto {
+    color: #7c7268;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    line-height: 1.38;
+    max-width: 490px;
+}
+
+.texto p {
+    margin-bottom: 0;
+}
+
+/* CELULAR - SEÇÕES 1 E 2 */
+@media (max-width: 600px) {
+
+    .sobre-nos,
+    .nossa-essencia {
+        flex-direction: column;
+        gap: 25px;
+        padding: 30px 20px;
+        width: 100%;
+    }
+
+    .img-equipe,
+    .img-criacao {
+        width: 100%;
+    }
+
+    .img-equipe img,
+    .img-criacao img {
+        height: auto;
+    }
+
+    .historia,
+    .conteudo-essencia {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .historia h1,
+    .conteudo-essencia h1 {
+        font-size: 22px;
+    }
+
+}
+
+/* TERCEIRA SEÇÃO */
+.nosso-compromisso {
+    display: flex;
+    width: 95%;
+    margin: 30px auto;
+    background-color: #e9ddce;
+}
+
+.img-compromisso {
+    width: 28%;
+}
+
+.img-compromisso img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.conteudo-compromisso {
+    width: 67%;
+    padding: 45px;
+}
+
+.conteudo-compromisso h1 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: #382018;
+    margin-bottom: 15px;
+}
+
+.conteudo-compromisso h3 {
+    color: #b96a35;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.conteudo-compromisso > p {
+    color: #62584f;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.conteudo-compromisso hr {
+    border: none;
+    border-top: 1px solid #bdb0a1;
+    margin: 0;
+    width: 100%;
+}
+
+.indicadores {
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 12px;
+}
+
+.item-indicador h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #382018;
+}
+
+.item-indicador p {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #62584f;
+}
+
+.botao-historia {
+    display: inline-block;
+    background-color: #382018;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* CELULAR - SEÇÃO 3 */
+@media (max-width: 600px) {
+
+    .nosso-compromisso {
+        flex-direction: column;
+    }
+
+    .img-compromisso,
+    .conteudo-compromisso {
+        width: 100%;
+    }
+
+    .img-compromisso img {
+        height: auto;
+    }
+
+    .conteudo-compromisso {
+        padding: 25px;
+    }
+
+    .indicadores {
+        gap: 15px;
+        margin: 30px 0;
+    }
+
+}
+
+/* RODAPÉ */
+.rodape {
+    background-color: #28110c;
+    color: #e8d5bd;
+    padding: 45px 3%;
+    margin-top: 40px;
+}
+
+.conteudo-rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-left: 130px;
+}
+
+.marca-rodape {
+    width: 40%;
+}
+
+.marca-rodape h1 {
+    font-family: Cormorant Garamond;
+    font-size: 46px;
+    font-weight: normal;
+    color: #c58a58;
+}
+
+.marca-rodape h3 {
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #c58a58;
+    border-top: 1px solid #8d6347;
+    text-align: center;
+    width: 240px;
+    padding-top: 5px;
+}
+
+.marca-rodape p {
+    font-size: 17px;
+    color: #967d69;
+    margin-top: 39px;
+}
+
+.links-rodape,
+.atendimento-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.links-rodape h3,
+.atendimento-rodape h3 {
+    color: #c58a58;
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.links-rodape a,
+.atendimento-rodape a {
+    color: #e8d5bd;
+    text-decoration: none;
+    font-size: 23px;
+}
+
+.rodape a {
+    display: inline-block;
+    width: fit-content;
+    position: relative;
+    transition: color 200ms ease;
+}
+
+.rodape a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background-color: #c58a58;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+}
+
+.rodape a:hover {
+    color: #c58a58;
+}
+
+.rodape a:hover::after {
+    transform: scaleX(1.02);
+}
+
+.atendimento-rodape p {
+    font-size: 23px;
+    margin-right: 110px;
+}
+
+.final-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 75px;
+    padding: 0 91px;
+    margin-left: 42px;
+}
+
+.final-rodape p {
+    font-size: 13px;
+    color: white;
+}
+
+.politicas-rodape {
+    display: flex;
+    gap: 5px;
+}
+
+.politicas-rodape a,
+.politicas-rodape span {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .conteudo-rodape {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .marca-rodape {
+        width: 100%;
+    }
+
+    .final-rodape {
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 45px;
+        padding: 0;
+        p{
+            align-items: center;
+        }
+    }
+
+    .politicas-rodape {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}

@@ -1,0 +1,352 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+body{
+    background-color: #FFF8EF;
+    font-family: "Inter", sans-serif;
+}
+
+header{
+    background-color: #F7F1E8;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    .validade{
+        color: #B99053;
+    }
+    img{
+        width: 250px;
+    }
+    nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 25px;
+    }
+    a{
+        color: #2E1A14;
+        text-decoration: none;
+        transition: 0.5s;
+        &:hover{
+            color: #B99053;
+        }
+    }
+    .adm{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        button{
+            padding: 10px;
+            background-color: #fff;
+            border: solid 1px #00000080;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        img{
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+    }
+}
+
+.secao-validades {
+    width: 93%; 
+    max-width: 1450px;
+    margin: 50px auto;
+    font-family: Arial, sans-serif;
+}
+
+.topo-validades {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    gap: 30px;
+}
+
+.titulo-validades {
+    padding-left: 35px; 
+}
+
+.titulo-validades h1 {
+    font-size: 46px; 
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #1a1412;
+    margin-bottom: 28px;
+}
+
+.titulo-validades p {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #2b221e;
+}
+
+
+.dica-gestao {
+    background-color: #f3eadc;
+    padding: 22px 28px;
+    width: 340px;
+    flex-shrink: 0;
+}
+
+.dica-gestao h3 {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #2b221e;
+    margin-bottom: 12px;
+}
+
+.dica-gestao p {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    color: #7c7268;
+}
+
+
+.box-legenda {
+    background-color: #ffffff;
+    border: 1px solid #b5aca3;
+    padding: 20px 26px 28px;
+}
+
+.titulo-legenda {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    color: #9e6b43;
+    margin-bottom: 14px;
+}
+
+.itens-legenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 11% 0 9%; 
+    gap: 20px;
+}
+
+.item-legenda {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.bolinha {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.bolinha.vermelho {
+    background-color: #c2593f;
+}
+
+.bolinha.verde {
+    background-color: #5f8760;
+}
+
+.bolinha.amarelo {
+    background-color: #d69632;
+}
+
+.info-legenda strong {
+    display: block;
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #1a1412;
+    margin-bottom: 6px;
+}
+
+.info-legenda span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #7c7268;
+}
+
+
+@media (max-width: 768px) {
+    .topo-validades {
+        flex-direction: column;
+    }
+
+    .titulo-validades {
+        padding-left: 0;
+    }
+
+    .dica-gestao {
+        width: 100%;
+    }
+
+    .itens-legenda {
+        flex-direction: column;
+        padding: 0;
+        gap: 18px;
+    }
+}
+
+
+.lista-validades {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-produto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #d8d1ca;
+    margin-top: -1px; 
+    padding: 16px 35px 16px 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+}
+
+
+.card-produto:hover {
+    transform: scale(1.015); 
+    box-shadow: 0 6px 18px rgba(40, 17, 12, 0.08);
+    border-color: #b5aca3;
+    z-index: 2; 
+}
+
+
+.produto-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.produto-esquerda img {
+    width: 72px;
+    height: 72px;
+    border-radius: 6px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+}
+
+.produto-info h3 {
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #1a1412;
+    margin-bottom: 10px;
+}
+
+.produto-info span {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #7c7268;
+}
+
+
+.produto-direita {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.produto-data {
+    min-width: 145px;
+}
+
+.produto-data small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #7c7268;
+    margin-bottom: 6px;
+}
+
+.produto-data strong {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #1a1412;
+}
+
+
+.status {
+    display: inline-block;
+    width: 82px;
+    text-align: center;
+    padding: 7px 0;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.status.proximo {
+    background-color: #f6e1dc;
+    color: #b8563f;
+}
+
+.status.atencao {
+    background-color: #f4ebd8;
+    color: #b88428;
+}
+
+.status.seguro {
+    background-color: #e2ede2;
+    color: #4d7a4e;
+}
+
+
+.botao-ajuda {
+    position: fixed;
+    bottom: 24px;
+    right: 28px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #26110c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    z-index: 10;
+}
+
+.botao-ajuda:hover {
+    transform: scale(1.1);
+    background-color: #b96a35;
+}
+
+
+@media (max-width: 768px) {
+    .card-produto {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .produto-esquerda {
+        gap: 18px;
+    }
+
+    .produto-direita {
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+    }
+}

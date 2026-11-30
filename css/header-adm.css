@@ -1,0 +1,53 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+body{
+    background-color: #FFF8EF;
+    font-family: "Inter", sans-serif;
+}
+
+header{
+    background-color: #F7F1E8;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    .ativada{
+        color: #B99053;
+    }
+    img{
+        width: 250px;
+    }
+    nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 25px;
+    }
+    a{
+        color: #2E1A14;
+        text-decoration: none;
+        transition: 0.5s;
+        &:hover{
+            color: #B99053;
+        }
+    }
+    .adm{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        .loja-b{
+            padding: 10px;
+            background-color: #fff;
+            border: solid 1px #00000080;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        img{
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+    }
+}

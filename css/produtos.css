@@ -37,7 +37,7 @@ header{
         display: flex;
         align-items: center;
         gap: 25px;
-        button{
+        .loja-b{
             padding: 10px;
             background-color: #fff;
             border: solid 1px #00000080;
@@ -56,12 +56,17 @@ header{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 50px;
-    button{
-        padding: 15px;
+    padding: 90px;
+    a{
+        padding: 20px;
         background-color: #26110C;
         color: #fff;
         cursor: pointer;
+        text-decoration: none;
+        width: 150px;
+        height: 10px;
+        font-size: 10px;
+        text-align: center;
     }
 }
 
@@ -81,7 +86,8 @@ header{
 .tabela{
     display: flex;
     flex-direction: column;
-    margin: 50px;
+    margin-left: 100px;
+    
 }
 
 .colunas{
@@ -89,8 +95,14 @@ header{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 25px;
+    padding: 20px;
     border: solid 1px #00000080;
+    width: 1310px;
+
+    h3{
+        font-size: 14px;
+    }
+
     .status{
         display: flex;
         gap: 35px;
@@ -105,9 +117,13 @@ header{
 .prod{
     display: flex;
     align-items: center;
+    justify-content: center;
     justify-content: space-between;
     padding: 20px 25px;
-    border: solid 1px #00000080;
+    border: solid 1px #d8d1ca;
+    background-color: #fff;
+    height: 30px;
+    width: 1300px;
 }
 
 .nome-prod{
@@ -119,22 +135,28 @@ header{
         flex-direction: column;
         gap: 6px;
         p{
+            font-size: 12px;
             color: #7F7468;
         }
     }
     img{
-        width: 80px;
+        width: 50px;
         height: auto;
+    }
+    h2{
+        font-size: 17px;
     }
 }
 
 .descricao{
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 35px;
+    margin-right: 65px;
     h2{
         font-weight: lighter;
-        font-size: 25px;
+        font-size: 12px;
         text-align: center;
     }
     .pd-atv{
@@ -142,12 +164,14 @@ header{
         color: #26110C;
         padding: 7px;
         border-radius: 22px;
+       
+
     }
 }
 
 .alteracao{
     img{
-        width: 35%;
+        width: 17px;
         height: auto;
         padding: 5px;
         cursor: pointer;

@@ -1,0 +1,429 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+body{
+    background-color: #FFF8EF;
+    font-family: "Inter", sans-serif;
+}
+
+header{
+    background-color: #F7F1E8;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    .ativada{
+        color: #B99053;
+    }
+    img{
+        width: 250px;
+    }
+    nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 25px;
+    }
+    a{
+        color: #2E1A14;
+        text-decoration: none;
+        transition: 0.5s;
+        &:hover{
+            color: #B99053;
+        }
+    }
+    .adm{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        button{
+            padding: 10px;
+            background-color: #fff;
+            border: solid 1px #00000080;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        img{
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+    }
+}
+
+.comeco{
+    margin-top: 50px;
+    nav{
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    align-items: center;
+    text-align: center;
+    }
+
+    a{
+        text-decoration: none;
+        color: black;
+    }
+}.comeco{
+    margin: 50px auto 0;
+    width: 98%;
+    background: #fff;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.comeco nav{
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1fr 1.1fr 0.8fr 0.8fr;
+
+    align-items: center;
+    text-align: center;
+
+    height: 50px;
+    padding: 0 30px;
+
+    background: #f7f4ef;
+    box-shadow: 0 2px 5px #00000015;
+}
+
+.comeco nav span{
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #817a72;
+}
+
+.pedido{
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1fr 1.1fr 0.8fr 0.8fr;
+
+    align-items: center;
+    text-align: center;
+
+    min-height: 73px;
+    padding: 10px 30px;
+
+    border-bottom: 1px solid #dedbd7;
+    background: #fff;
+}
+
+.pedido > strong{
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #222;
+    margin-right: 100px;
+}
+
+.pedido > span{
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8b847c;
+    margin-right: 50px;
+}
+
+.cliente{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    margin-left: 53px;
+}
+
+.cliente strong{
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #222;
+}
+
+.cliente small{
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    color: #99918a;
+}
+
+.status{
+    justify-self: center;
+
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    font-size: 8px !important;
+    letter-spacing: 0.5px !important;
+    margin-left: 50px;
+}
+
+.pago{
+    background: #e1ede2;
+    color: #6c9674 !important;
+}
+
+.pendente{
+    background: #f7ead5;
+    color: #b78a4d !important;
+}
+
+.cancelado{
+    background: #f5dddd;
+    color: #c2767c !important;
+}
+
+.pedido a{
+    text-decoration: none;
+    color: #333;
+
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    margin-left: 70px;
+}
+
+.pedido a:hover{
+    color: #999;
+}
+
+.informacao{
+    h2{
+    display: flex;
+    margin-left: 40px;
+    margin-top: 20px;
+    color: #B99053;
+    font-size: 15px;
+    }
+    
+}
+
+.meio{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 870px;
+    margin-top: 20px;
+
+    h1{
+        font-weight: 400;
+        font-size: 45px;
+    }
+}
+
+.data{
+    display: flex;
+    gap: 12px;  
+
+    button{ 
+        width: 100px;
+        height: 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+}
+
+.primeiro{
+    background-color: #2E1A14;
+    color: white;
+}
+
+.caixas{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.caixa1, .caixa2, .caixa3, .caixa4{
+    border: 1px solid black;
+    width: 350px;
+    height: 120px;
+    padding: 13px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    h1{
+        font-size: 30px;
+        font-weight: 400;
+    }
+}
+
+.dashboard-vendas{
+    display: grid;
+    grid-template-columns: 2fr 1.08fr;
+    gap: 12px;
+
+    width: 99%;
+    padding: 8px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-vendas,
+.card-canais{
+    border: 2px solid #e1d8ce;
+    background: #fdf9f3;
+    padding: 24px;
+}
+
+.cabecalho-vendas,
+.cabecalho-canais{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.cabecalho-vendas h2,
+.cabecalho-canais h2{
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.cabecalho-vendas p,
+.cabecalho-canais p{
+    margin-top: 8px;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+}
+
+.total-vendas{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+}
+
+.total-vendas span{
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.total-vendas strong{
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.grafico-barras{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    height: 165px;
+    margin-top: 32px;
+    border-bottom: 1px solid #d8cec3;
+    gap: 12px;
+}
+
+.barra-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex: 1;
+    height: 100%;
+}
+
+.barra{
+    width: 100%;
+    max-width: 50px;
+
+    background: #9a7c61;
+    transition: height 0.3s ease;
+}
+
+.barra-item span{
+    margin-top: 6px;
+    margin-bottom: -17px;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.conteudo-canais{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.grafico-circular{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #9a7c61 0% 18%,
+        #2f1d16 18% 100%,
+        #e7dcd0 72% 100%
+    );
+
+    transform: rotate(-90deg);
+}
+
+.centro-grafico{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+    background: #fdf9f3;
+
+    transform: rotate(90deg);
+}
+
+.centro-grafico strong{
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.legenda-canais{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 24px;
+}
+
+.canal{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.canal strong{
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.resumo-vendas{
+    margin-top: 22px;
+    padding: 18px 10px;
+
+    background: #f2ece4;
+}
+
+.resumo-vendas p{
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resumo-vendas strong{
+    text-decoration: underline;
+    font-size: 12px;
+}

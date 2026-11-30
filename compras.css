@@ -4,6 +4,69 @@
     box-sizing: border-box;
 }
 
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.frete{
+    background-color: #26110C;
+    color: #B99053;
+    font-size: 13px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-weight: 500;
+    padding: 10px;
+}
+
+.cabecalho{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F7F1E8;
+    padding: 10px 50px;
+}
+
+.cabecalho img{
+    width: 200px;
+    margin-top: 10px;
+}
+
+.cabecalho a{
+    color: #26110C;
+    font-weight: 500;
+    letter-spacing: 2px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.cabecalho a:hover{
+    color: #B99053;
+}
+
+.icones{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icones img{
+    width: 20px;
+    cursor: pointer;
+}
+
+.menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+    font-family: system-ui, sans-serif;
+}
+
+.menu a.ativo{
+    color: #c58b36;
+}
+
 a {
     text-decoration: none;
 }
@@ -42,12 +105,12 @@ body{
 }
 
 .icones {
-    margin-left: 1350px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
 
     img {
         width: 20px;
-        transform: translateY(-45px);
-
     }
 }
 
@@ -131,7 +194,12 @@ hr {
     width: 120px;
     gap: 20px;
     background-color: #FFF8EF;
-    
+    cursor: pointer;
+    &:hover{
+        transform: scale(1.02);
+        transition: 0.3;
+    }
+
 
 }
 
@@ -151,7 +219,6 @@ hr {
     text-align: start;
     gap: 10px;
     padding: 25px;
-
     >button {
         display: flex;
         justify-content: center;
@@ -190,8 +257,19 @@ hr {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .doces {
+        transition: none;
+    }
+}
+
 .doces {
     width: 310px;
+    transition: transform 250ms ease;
+
+    &:hover {
+        transform: scale(1.01);
+    }
 }
 
 .rodape {
@@ -257,6 +335,34 @@ hr {
     color: #e8d5bd;
     text-decoration: none;
     font-size: 17px;
+}
+
+.rodape a {
+    display: inline-block;
+    width: fit-content;
+    position: relative;
+    transition: color 200ms ease;
+}
+
+.rodape a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background-color: #c58a58;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+}
+
+.rodape a:hover {
+    color: #c58a58;
+}
+
+.rodape a:hover::after {
+    transform: scaleX(1.02);
 }
 
 .atendimento-rodape p {

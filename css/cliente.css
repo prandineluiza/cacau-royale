@@ -29,12 +29,15 @@ header > img{
     margin-right: 40px;
 }
 
-.parte2 button{
+.parte2 .voltar{
+    text-decoration: none;
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 15px;
     border: 1px solid black;
+    color: #000;
+    background-color: #fff;
     width: 80px;
     height: 30px;
     font-weight: 700;
@@ -188,21 +191,22 @@ body{
     height: 155px;
     margin: 5px auto;
     margin-top: 40px;
-
     background-image: 
         linear-gradient(to right, #28110C 35%, transparent 100%),
-        url("Imagens/Propaganda.png");
+        url("../imagens/banner-propaganda.webp");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     display: flex;
     align-items: center;
 }
 
 .conteudo-banner{
     margin-left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .conteudo-banner h3{
@@ -220,15 +224,18 @@ body{
     margin-bottom: 15px;
 }
 
-.conteudo-banner button{
+.conteudo-banner a{
     background-color: white;
     color: #49352B;
     border: none;
+    text-decoration: none;
     padding: 11px 15px;
     font-family: Georgia, serif;
     font-size: 15px;
     letter-spacing: 2px;
     cursor: pointer;
+    width: 200px;
+    text-align: center;
 }
 
 .conteudo-banner button:hover{

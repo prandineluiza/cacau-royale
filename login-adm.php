@@ -1,16 +1,26 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clientes</title>
-    <link rel="stylesheet" href="login.css">
+    <title>Login ADM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/adm.css">
 </head>
 <body>
     <div class="inicio">
         <div class="topo">
             <h3>SUA CONTA ROYALE</h3>
-            <button>Retornar a loja</button>
+            <a href="inicio.php">Retornar a loja</a>
         </div>
         <h2>Entre na sua conta</h2>
         <p>Continue sua experiência com a Cacau Royale</p>
@@ -18,7 +28,7 @@
 
     <div class="meio">
     <div class="opcoes">
-        <h2>SOU CLIENTE</h2>
+        <a href="telaloginclientes.php"><h2>SOU CLIENTE</h2></a>
         <h2>SOU ADMINISTRADOR</h2>
     </div>
     <hr class="linha-horizontal">
@@ -56,7 +66,7 @@
 </div>
 
 <div class="complemento">
-        <h2>Ainda não tem uma conta? <span>Criar Cadastro</span></h2>
-    </div>
+        <h2>Ainda não tem uma conta? <a href="telacadastrar.php"><span>Criar Cadastro</span></a></h2>
+    </div> 
 </body>
 </html>

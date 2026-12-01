@@ -9,11 +9,15 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/tela-adm.css">
+        <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/geral.css">
+    <link rel="stylesheet" href="css/header-adm.css">
     <title>Tela de Administração</title>
 </head>
 
 <body>
+
+    <?php include "./view/header-adm.php"?>
 
     <div class="bem-vindo">
         <h1>Bom dia, Alice.</h1>
@@ -53,25 +57,25 @@
                     <h1>ATENÇÃO NO ESTOQUE</h1>
                     <p>Os produtos abaixo estão com estoque baixo.</p>
                 </div>
-                <a href="">Ver Estoque</a>
+                <a href="estoque.php">Ver Estoque</a>
             </div>
             <div class="produto1">
                 <div class="produ">
-                    <img src="imgs/choco-1.png" alt="">
+                    <img src="imagens/choco-1.png" alt="">
                     <h1>Macarrons - Tradicionais</h1>
                 </div>
                 <h2>4 unidades / Mínimo 8</h2>
             </div>
             <div class="produto2">
                 <div class="produ">
-                    <img src="imgs/choco-2.png" alt="">
+                    <img src="imagens/choco-2.png" alt="">
                     <h1>Caixa Chocolate - Presente</h1>
                 </div>
                 <h2>6 unidades / Mínimo 10</h2>
             </div>
             <div class="produto3">
                 <div class="produ">
-                    <img src="imgs/choco-3.png" alt="">
+                    <img src="imagens/choco-3.png" alt="">
                     <h1>Tablete - Floresta Negra</h1>
                 </div>
                 <h2>8 unidades / Mínimo 12</h2>
@@ -84,20 +88,20 @@
                     <h1>ATENÇÃO NA VALIDADE</h1>
                     <p>Os produtos abaixo estão com validade próxima.</p>
                 </div>
-                <a href="">Ver Validades</a>
+                <a href="validades.php">Ver Validades</a>
             </div>
             <div class="produto1">
-                <img src="imgs/choco-6.png" alt="">
+                <img src="imagens/choco-6.png" alt="">
                 <h1>Coleção Amore</h1>
                 <h2>Validade: 10/12/2026</h2>
             </div>
             <div class="produto2">
-                <img src="imgs/choco-5.png" alt="">
+                <img src="imagens/choco-5.png" alt="">
                 <h1>Amor em Camadas</h1>
                 <h2>Validade: 12/12/2026</h2>
             </div>
             <div class="produto3">
-                <img src="imgs/choco-7.png" alt="">
+                <img src="imagens/choco-7.png" alt="">
                 <h1>Sweet Royale</h1>
                 <h2>Validade: 15/12/2026</h2>
             </div>

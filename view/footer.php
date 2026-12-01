@@ -18,10 +18,10 @@
 
                 <h3>DESCUBRA</h3>
 
-                <a href="#">Início</a>
-                <a href="#">Sobre nós</a>
-                <a href="#">Festividades</a>
-                <a href="#">Compras</a>
+                <a href="inicio.php">Início</a>
+                <a href="sobrenos.php">Sobre nós</a>
+                <a href="telafestividades.php">Festividades</a>
+                <a href="compras.php">Compras</a>
 
             </div>
 

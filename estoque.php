@@ -4,23 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estoque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+        <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/estoque.css">
+    <link rel="stylesheet" href="css/header-adm.css">
 </head>
 <body>
-    <header>
-        <img src="imagens/image 13 (1).png" alt="">
-        <nav>
-            <a href="">Geral</a>
-            <a href="">Vendas</a>
-            <a href="" class="ativada">Produtos</a>
-            <a href="">Estoque</a>
-            <a href="">Validades</a>
-        </nav>
-        <div class="adm">
-            <a class="" href="inicio.html">Loja</a>
-            <img src="imagens/Group 92.png" alt="">
-        </div>
-    </header>
+    
+    <?php include "./view/header-adm.php"?>
+
     <div class="info">
     <h1>Bom dia, Alice.</h1>
     <h4>Aqui está o resumo da sua operação hoje.</h4>

@@ -13,7 +13,7 @@
         <p>EDITAR CADASTRO</p>
         <h1>Editar Produto</h1>
     </div>
-    <img src="imgs/saida.png" href="produtos.html" alt="">
+    <a href="produtos.php"><img src="imagens/saida.png" href="produtos.html" alt=""></a>
 </div>
 
 <div class="editar-prod">
@@ -70,7 +70,7 @@
 </div>
 
 <div class="botoes">
-    <a class="cancel" href="produtos.html">Cancelar</a>
+    <a class="cancel" href="produtos.php">Cancelar</a>
     <button class="cadastrado" type="submit">Editar produto</button>
 </div>
     

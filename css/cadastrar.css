@@ -56,8 +56,8 @@ body{
 }
 
 .formulario {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 35px;
     width: 100%;
     max-width: 1000px;
@@ -76,7 +76,7 @@ body{
 }
 
 .campo input {
-    width: 100%;
+    width: 1000px;
     height: 30px;
     border: 1px solid #d8c8ba;
     padding: 10px;
@@ -89,7 +89,7 @@ body{
 }
 
 .senha {
-    grid-column: span 2;
+    width: 1000px;
 }
 
 .inputSenha {
@@ -99,8 +99,7 @@ body{
 }
 
 .inputSenha input {
-    width: 100%;
-    padding-right: 40px;
+    width: 1000px;
 }
 
 .inputSenha button {

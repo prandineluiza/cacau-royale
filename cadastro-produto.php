@@ -1,10 +1,16 @@
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/cadastro-produto.css">
     <link rel="stylesheet" href="css/cadastro-produto.css">
     <link rel="stylesheet" href="css/cadastro-produto.css">
     <title>Cadastro Produto</title>
@@ -17,7 +23,7 @@
         <p>NOVO CADASTRO</p>
         <h1>Cadastrar Produto</h1>
     </div>
-    <img src="imgs/saida.png" href="produtos.html" alt="">
+    <a href="produtos.php"><img src="imagens/saida.png" href="produtos.php" alt=""></a>
 </div>
 
 <div class="cadastro-prod">
@@ -73,7 +79,7 @@
 </div>
 
 <div class="botoes">
-    <a class="cancel" href="produtos.html">Cancelar</a>
+    <a class="cancel" href="produtos.php">Cancelar</a>
     <button class="cadastrado">Cadastrar produto</button>
 </div>
 

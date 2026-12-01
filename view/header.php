@@ -7,7 +7,7 @@
         <a href="compras.php">Compras</a>
     </nav>
     <div class="icones">
-        <img src="imagens/login.png" alt="Login">
-        <img src="imagens/carrinho.png" alt="Carrinho">
+        <a href="telaloginclientes.php"><img src="imagens/login.png" alt="Login"></a>
+        <a href="telacarrinhovazio.php"><img src="imagens/carrinho.png" href="" alt="Carrinho"></a>
     </div>
 </header>

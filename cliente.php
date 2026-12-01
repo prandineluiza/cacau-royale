@@ -4,16 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cliente</title>
-    <link rel="stylesheet" href="cliente.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/cliente.css">
+    <link rel="stylesheet" href="css/header-cliente.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
+
 <body>
-<header>
-    <img src="Imagens/Icone header 2.png" alt="">
-    <div class="parte2">
-        <button>Loja</button>
-        <img src="Imagens/Logo header 2.png" alt="">
-    </div>
-</header>
+
+    <?php include "./view/header-cliente.php"?>
+
     <div class="comeco">
         <h1>Bom dia, Marina.</h1>
         <p>Que bom ter você por aqui. Acompanhe suas experiências Royale.</p>
@@ -56,7 +61,7 @@
             </div>
         </div>
         <div class="pedido">
-            <img src="Imagens/Barra chocolate.png" alt="Chocolates">
+            <img src="imagens/Barra chocolate.png" alt="Chocolates">
             <div class="informacoes">
                 <h3>Pedido #CR-8922</h3>
                 <p>10 fev 2026 <span>•</span> R$ 39,99</p>
@@ -71,7 +76,7 @@
     <div class="conteudo-banner">
         <h3>Especial para você</h3>
         <h2>Novos sabores esperam por você.</h2>
-        <button>Explorar Coleção</button>
+        <a href="telafestividades.php">Explorar Coleção</a>
     </div>
 </section>
 

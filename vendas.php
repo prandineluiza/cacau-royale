@@ -4,23 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vendas</title>
-    <link rel="stylesheet" href="vendas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+        <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/vendas.css">
+    <link rel="stylesheet" href="css/header-adm.css">
 </head>
 <body>
-    <header>
-        <img src="Imagens/Icone header 2.png" alt="">
-        <nav>
-            <a href="">Geral</a>
-            <a href="" class="ativada">Vendas</a>
-            <a href="">Produtos</a>
-            <a href="">Estoque</a>
-            <a href="">Validades</a>
-        </nav>
-        <div class="adm">
-            <button>Loja -></button>
-            <img src="Imagens/Logo header 2.png" alt="">
-        </div>
-    </header>
+
+    <?php include "./view/header-adm.php"?>
     
     <div class="comeco">
     <nav>

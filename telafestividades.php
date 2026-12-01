@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Festividades - Cacau Royale</title>
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/festividades.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
@@ -54,8 +55,6 @@
                     <h2>Felicitações</h2>
                     <p>Presentes para celebrar os momentos bons.</p>
                 </div>
-
-                <button>Adicionar ao carrinho</button>
             </div>
 
             <div class="produto">
@@ -66,7 +65,6 @@
                     <p>Você fez parte de um pensamento especial hoje.</p>
                 </div>
 
-                <button>Adicionar ao carrinho</button>
             </div>
 
             <div class="produto">
@@ -76,8 +74,6 @@
                     <h2>Juntos em sintonia</h2>
                     <p>Pequenos pedaços de calma, feitos para dividir em companhia.</p>
                 </div>
-
-                <button>Adicionar ao carrinho</button>
             </div>
 
         </div>

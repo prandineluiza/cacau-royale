@@ -1,0 +1,543 @@
+:root {
+    color-scheme: light;
+    --royale-ink: #26110c;
+    --royale-brown: #382018;
+    --royale-gold: #b99053;
+    --royale-muted: #76695f;
+    --royale-page: #fff8ef;
+    --royale-panel: #fffdf9;
+    --royale-border: #ded4c8;
+    --royale-soft: #f2ece4;
+    --royale-green: #2d6b45;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    background: var(--royale-page);
+    color: var(--royale-ink);
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+    border-color: var(--royale-border);
+    border-radius: 4px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--royale-gold);
+    outline-offset: 2px;
+}
+
+.cabecalho {
+    width: 100%;
+}
+
+.rodape {
+    width: 100%;
+}
+
+.card,
+.card-estoque,
+.alerta-estoque,
+.alerta-vali,
+.painel-vendas,
+.grafico-vendas-real,
+.canais-vendas-real,
+.demonstracao,
+body:has(.itens) .caixa {
+    border-radius: 6px;
+}
+
+.mensagem-admin,
+.mensagem-form,
+.aviso-vendas {
+    border-radius: 4px;
+}
+
+.formulario {
+    width: min(calc(100% - 40px), 1000px);
+}
+
+.formulario .campo input {
+    width: 100%;
+}
+
+.topo {
+    width: min(calc(100% - 40px), 1100px);
+    margin-right: auto;
+    margin-left: auto;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.opcoes {
+    flex-wrap: wrap;
+    gap: clamp(24px, 12vw, 250px);
+}
+
+.cadastro-prod,
+.editar-prod {
+    max-width: calc(100% - 40px);
+}
+
+.head {
+    width: min(calc(100% - 48px), 1200px);
+    margin: 24px auto 0;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.cadastro-prod input:not([type="checkbox"]),
+.editar-prod input:not([type="checkbox"]) {
+    max-width: 100%;
+}
+
+.produtos-gerais,
+.produtos-gerais > *,
+.produtos,
+.tabela,
+.admin-estoque,
+.admin-vendas,
+.secao-validades {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tabela,
+.tabela-pedidos {
+    overflow-x: auto;
+}
+
+/* Mesmo ritmo visual dos painéis Vendas e Geral nas demais telas administrativas. */
+body:has(.produtos-gerais) .produtos-gerais {
+    width: min(100% - 48px, 1800px);
+    margin: 42px auto 24px;
+    padding: 0;
+    gap: 20px;
+}
+
+body:has(.produtos-gerais) .text-prod { gap: 8px; }
+
+body:has(.produtos-gerais) .text-prod h1,
+body:has(.admin-estoque) .info h1,
+body:has(.secao-validades) .titulo-validades h1 {
+    color: var(--royale-brown);
+    font: 400 clamp(36px, 4vw, 56px) "Montserrat", Arial, sans-serif;
+    letter-spacing: 0;
+}
+
+body:has(.produtos-gerais) .text-prod p,
+body:has(.admin-estoque) .info h4,
+body:has(.secao-validades) .titulo-validades p {
+    color: var(--royale-muted);
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+body:has(.produtos-gerais) .produtos-gerais > a {
+    display: inline-flex;
+    width: auto;
+    height: auto;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: 1px solid var(--royale-brown);
+    border-radius: 3px;
+    background: var(--royale-brown);
+    font-size: 12px;
+    letter-spacing: .4px;
+}
+
+body:has(.produtos-gerais) .tabela {
+    width: min(100% - 48px, 1800px);
+    margin: 0 auto 48px;
+    padding: 0;
+    border: 1px solid var(--royale-border);
+    background: rgb(255 255 255 / 25%);
+}
+
+body:has(.produtos-gerais) .colunas {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(400px, 480px) 80px;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-width: 900px;
+    border: 0;
+    border-bottom: 1px solid var(--royale-border);
+    background: var(--royale-soft);
+    color: #594c43;
+}
+
+body:has(.produtos-gerais) .colunas h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+body:has(.produtos-gerais) .colunas > h3:last-child {
+    text-align: center;
+}
+
+body:has(.produtos-gerais) .colunas .status {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+body:has(.produtos-gerais) .prod {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(400px, 480px) 80px;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-width: 900px;
+    height: auto;
+    min-height: 84px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #ece6df;
+}
+
+body:has(.produtos-gerais) .prod:last-child { border-bottom: 0; }
+
+body:has(.produtos-gerais) .nome-prod {
+    min-width: 0;
+    gap: 16px;
+}
+
+body:has(.produtos-gerais) .nome-prod img {
+    width: 54px;
+    height: 54px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+body:has(.produtos-gerais) .descricao {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+body:has(.produtos-gerais) .descricao h2 {
+    color: #382018;
+    font: 500 15px "Montserrat", Arial, sans-serif;
+    white-space: nowrap;
+}
+
+body:has(.produtos-gerais) .descricao .pd-atv,
+body:has(.produtos-gerais) .descricao .pd-inativo {
+    justify-self: center;
+    min-width: 76px;
+    padding: 7px 12px;
+    border: 1px solid #c8dccb;
+    border-radius: 20px;
+    background: #e7f0e7;
+    color: #356447;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body:has(.produtos-gerais) .descricao .pd-inativo {
+    border-color: #ded6ce;
+    background: #f0ece8;
+    color: #665b53;
+}
+
+body:has(.produtos-gerais) .alteracao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+body:has(.produtos-gerais) .alteracao img {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    object-fit: contain;
+}
+
+body:has(.produtos-gerais) .alteracao button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+body:has(.admin-estoque) .admin-estoque {
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+}
+
+body:has(.admin-estoque) .admin-estoque > .info {
+    width: 100%;
+    margin: 42px auto 22px;
+    gap: 8px;
+}
+
+body:has(.admin-estoque) .admin-estoque > hr {
+    width: 100%;
+    height: 1px;
+    margin: 0 auto 24px;
+    border: 0;
+    background: var(--royale-border);
+}
+
+body:has(.admin-estoque) .filtros-estoque {
+    max-width: none;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+body:has(.admin-estoque) .lista-estoque {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 14px;
+}
+
+body:has(.admin-estoque) .card-estoque {
+    border-color: var(--royale-border);
+    background: rgb(255 255 255 / 25%);
+    box-shadow: none;
+}
+
+body:has(.secao-validades) .secao-validades {
+    width: min(100% - 48px, 1800px);
+    max-width: 1800px;
+    margin: 42px auto 48px;
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+body:has(.secao-validades) .topo-validades {
+    align-items: flex-end;
+    margin-bottom: 22px;
+}
+
+body:has(.secao-validades) .titulo-validades { padding: 0; }
+
+body:has(.secao-validades) .titulo-validades h1 { margin-bottom: 8px; }
+
+body:has(.secao-validades) .dica-gestao,
+body:has(.secao-validades) .box-legenda {
+    border: 1px solid var(--royale-border);
+    border-radius: 4px;
+    background: rgb(255 255 255 / 25%);
+}
+
+body:has(.secao-validades) .dica-gestao {
+    width: min(100%, 380px);
+    padding: 20px;
+}
+
+body:has(.secao-validades) .dica-gestao p { letter-spacing: 0; }
+body:has(.secao-validades) .box-legenda { padding: 20px 24px; }
+body:has(.secao-validades) .itens-legenda { padding: 0; }
+body:has(.secao-validades) .lista-validades { gap: 10px; }
+
+body:has(.secao-validades) .card-produto {
+    margin: 0;
+    border: 1px solid var(--royale-border);
+    border-radius: 4px;
+    background: rgb(255 255 255 / 25%);
+}
+
+body:has(.secao-validades) .card-produto:hover {
+    transform: none;
+    box-shadow: 0 4px 14px rgb(40 17 12 / 7%);
+}
+
+/* Compras: mantém os elementos existentes dentro da largura útil da tela. */
+.caixa {
+    width: min(calc(100% - 48px), 1200px);
+    height: auto;
+    margin: 24px auto;
+    border: 0;
+    background: transparent;
+}
+
+body:has(.itens) .caixa > .caixas {
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+body:has(.itens) .texto1 {
+    width: min(calc(100% - 48px), 1200px);
+    margin: 24px auto;
+    gap: 10px;
+}
+
+body:has(.itens) .itens {
+    width: min(calc(100% - 48px), 1400px);
+    margin: 32px auto;
+    padding: 24px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+body:has(.itens) .itens > [class^="item-"] {
+    min-width: 0;
+    width: auto;
+}
+
+body:has(.itens) .doces {
+    width: min(100%, 310px);
+    height: auto;
+}
+
+/* Carrinho vazio: centraliza a mensagem e mantém o resumo acessível. */
+body:has(.carrinho) .parte2 {
+    width: min(calc(100% - 48px), 1440px);
+    margin: 32px auto;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+body:has(.carrinho) .carrinho {
+    width: min(100%, 1440px);
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+    gap: 24px;
+}
+
+body:has(.carrinho) .carrinho .produtos > img {
+    display: block;
+    margin: 24px auto 0;
+}
+
+body:has(.carrinho) .carrinho .produtos > h1,
+body:has(.carrinho) .carrinho .produtos > h3,
+body:has(.carrinho) .carrinho .produtos > h5 {
+    margin-left: 0;
+    text-align: center;
+}
+
+body:has(.carrinho) .carrinho .produtos > button {
+    display: block;
+    width: min(100%, 300px);
+    margin: 16px auto;
+}
+
+@media (max-width: 900px) {
+    .topo {
+        flex-wrap: wrap;
+    }
+
+    .opcoes {
+        justify-content: center;
+        gap: 16px 28px;
+    }
+
+    .cadastro-prod,
+    .editar-prod {
+        width: calc(100% - 32px);
+        max-width: 1200px;
+    }
+
+    body:has(.itens) .itens {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body:has(.carrinho) .carrinho {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.secao-validades) .topo-validades { align-items: stretch; }
+
+    body:has(.secao-validades) .dica-gestao { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    .head {
+        width: calc(100% - 32px);
+        flex-wrap: wrap;
+    }
+
+    body:has(.itens) .itens {
+        width: calc(100% - 32px);
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.itens) .caixa,
+    body:has(.itens) .texto1,
+    body:has(.carrinho) .parte2 {
+        width: calc(100% - 32px);
+    }
+
+    body:has(.produtos-gerais) .produtos-gerais,
+    body:has(.produtos-gerais) .tabela,
+    body:has(.secao-validades) .secao-validades {
+        width: calc(100% - 28px);
+    }
+
+    body:has(.admin-estoque) .admin-estoque { padding: 0 14px; }
+
+    body:has(.admin-estoque) .filtros-estoque { align-items: stretch; }
+
+    body:has(.secao-validades) .produto-direita {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

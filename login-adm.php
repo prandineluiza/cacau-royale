@@ -1,7 +1,7 @@
-
-
-
-
+<?php
+$tipoEsperado = 'administrador';
+require_once __DIR__ . '/data/processar-login.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -14,7 +14,9 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
     <link rel="icon" type="image/png" href="imagens/favicon.png">
-    <link rel="stylesheet" href="css/adm.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 <body>
     <div class="inicio">
@@ -28,24 +30,29 @@
 
     <div class="meio">
     <div class="opcoes">
-        <a href="telaloginclientes.php"><h2>SOU CLIENTE</h2></a>
+        <a href="login.php"><h2>SOU CLIENTE</h2></a>
         <h2>SOU ADMINISTRADOR</h2>
     </div>
     <hr class="linha-horizontal">
 </div>
 
-<div class="formulario">
+<form class="formulario" method="post" action="">
+    <?php if ($erroLogin !== ''): ?>
+        <p role="alert" style="color: #b00020; text-align: center;"><?php echo htmlspecialchars($erroLogin, ENT_QUOTES, 'UTF-8'); ?></p>
+    <?php endif; ?>
 
         <div class="campo">
-            <label>E-mail</label>
-            <input type="text" placeholder="Digite seu e-mail">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="username" required
+                placeholder="Digite seu e-mail" value="<?php echo htmlspecialchars($emailLogin, ENT_QUOTES, 'UTF-8'); ?>">
         </div>
 
         <div class="campo">
-            <label>Senha</label>
-            <input type="email" placeholder="Digite sua senha">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" autocomplete="current-password" required
+                placeholder="Digite sua senha">
         </div>
-<div>
+
 <div class="lembrar">
     <div class="check">
     <input type="checkbox" id="lembrar">
@@ -55,13 +62,14 @@
 </div>
 
 <div class="final">
-    <button>ENTRAR NA MINHA CONTA</button>
+    <button type="submit">ENTRAR NA MINHA CONTA</button>
 </div>
+</form>
 
 <div class="demonstracao">
     <h3>ACESSO DE DEMONSTRAÇÃO</h3>
     <p>
-        Os dados já estão preenchidos. Use a senha 123456 e alterne entre Cliente e Administrador acima.
+        Entre com uma conta cadastrada como administrador.
     </p>
 </div>
 

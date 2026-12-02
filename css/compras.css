@@ -19,125 +19,13 @@
     padding: 10px;
 }
 
-.cabecalho{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #F7F1E8;
-    padding: 10px 50px;
-}
-
-.cabecalho img{
-    width: 200px;
-    margin-top: 10px;
-}
-
-.cabecalho a{
-    color: #26110C;
-    font-weight: 500;
-    letter-spacing: 2px;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.cabecalho a:hover{
-    color: #B99053;
-}
-
-.icones{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.icones img{
-    width: 20px;
-    cursor: pointer;
-}
-
-.menu{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 55px;
-    font-family: system-ui, sans-serif;
-}
-
-.menu a.ativo{
-    color: #c58b36;
-}
-
 a {
     text-decoration: none;
 }
 
-body{
-    background-color: #FFF8EF;
-}
-
-.frete {
-    background-color: #26110C;
-    color: #B99053;
-    font-size: 13px;
-    text-align: center;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-weight: 500;
-    padding: 10px;
-}
-
-.cabecalho {
-    background-color: #F7F1E8;
-    align-items: center;
-
-    img {
-        width: 180px;
-        margin-top: 10px;
-        margin-left: 30px;
-    }
-
-    a {
-        color: #26110C;
-        font-weight: 500;
-        letter-spacing: 2px;
-        font-size: 14px;
-    }
-
-}
-
-.icones {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-
-    img {
-        width: 20px;
-    }
-}
-
-.menu {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 55px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    position: absolute;
-    top: 10%;
-    left: 35%;
-
-
-}
-
-.menu a.ativo {
-    color: #c58b36;
-}
-
-
-
-
-
 body {
     background-color: #FFF8EF;
-    font-family: 'Montserrat', sans-serif;
+   
 }
 
 .caixas {
@@ -165,6 +53,14 @@ body {
         font-size: 50px;
         color: black
     }
+    h4{
+        color: #b96a35;
+    font-size: 16px;
+    font-weight: normal;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    }
 
     margin-left: 1000px;
     display: flex;
@@ -172,6 +68,72 @@ body {
     gap: 80px;
     margin-top: -235px;
 
+}
+
+body:has(.itens) .caixa.compras-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 0.55fr);
+    align-items: stretch;
+    gap: clamp(24px, 10vw, 64px);
+    width: min(calc(100% - 48px), 1200px);
+    min-height: 179px;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    border: 0;
+    background: transparent;
+}
+
+body:has(.itens) .caixa.compras-hero > .caixas {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: clamp(12px, 3vw, 20px);
+    width: 100%;
+    margin: 0;
+    transform: translateY(8px);
+}
+
+body:has(.itens) .caixa.compras-hero > .caixas img {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 180px;
+    height: 110px;
+    object-fit: cover;
+}
+
+body:has(.itens) .caixa.compras-hero > .texto1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 44px;
+    justify-self: end;
+    width: 130px;
+    min-width: 0;
+    margin: 0;
+    padding-top: 31px;
+}
+
+body:has(.itens) .caixa.compras-hero > .texto1 h4 {
+    margin: 0;
+    color: #b96a35;
+    font-size: 8px;
+    font-style: italic;
+    font-weight: normal;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+body:has(.itens) .caixa.compras-hero > .texto1 h1 {
+    margin: 0;
+    color: #321810;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(31px, 5.5vw, 50px);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
 }
 
 hr {
@@ -182,10 +144,22 @@ hr {
 
 }
 
+body:has(.itens) .separador-compras {
+    width: calc(100% - 20px);
+    height: 1px;
+    margin: 16px auto 10px;
+    border: 0;
+    background-color: #ded4c8;
+}
+
 .botoes{
     display: flex;
     gap: 10px;
     margin: 20px 0;
+}
+
+body:has(.itens) .botoes {
+    margin-top: 10px;
 }
 
 .botao {
@@ -219,6 +193,7 @@ hr {
     text-align: start;
     gap: 10px;
     padding: 25px;
+    font-family: "cormorant garamond", serif;
     >button {
         display: flex;
         justify-content: center;
@@ -241,13 +216,13 @@ hr {
 
     h3 {
         color: #705C52;
-        font-size: 15px;
+        font-size: 20px;
     }
 
     h2 {
         color: #2E1A14;
         font-size: 22px;
-        font-weight: normal;
+        font-weight: 600;
     }
 
     h1 {
@@ -255,6 +230,44 @@ hr {
         font-size: 22px;
         font-weight: 600;
     }
+}
+
+.itens .add-carrinho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 75%;
+    height: 40px;
+    padding: 0 14px;
+    gap: 12px;
+    border: 1px solid #321810;
+    background-color: #a66b3809;
+    color: #26110c;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.itens .add-carrinho img {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.itens .add-carrinho:hover:not(:disabled),
+.itens .add-carrinho.adicionado-carrinho {
+    background-color: #705c52;
+    color: #fff;
+}
+
+.itens .add-carrinho:disabled {
+    height: 40px;
+    cursor: not-allowed;
+    opacity: .55;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -422,4 +435,32 @@ hr {
         justify-content: center;
     }
 
+}
+
+@media (max-width: 520px) {
+    body:has(.itens) .caixa.compras-hero {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        min-height: 0;
+        padding: 12px 16px;
+    }
+
+    body:has(.itens) .caixa.compras-hero > .caixas {
+        justify-content: center;
+        transform: none;
+    }
+
+    body:has(.itens) .caixa.compras-hero > .caixas img {
+        max-width: 110px;
+        height: clamp(100px, 28vw, 130px);
+    }
+
+    body:has(.itens) .caixa.compras-hero > .texto1 {
+        align-items: center;
+        justify-self: stretch;
+        width: 100%;
+        padding-top: 0;
+        text-align: center;
+        gap: 18px;
+    }
 }

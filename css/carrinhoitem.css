@@ -47,7 +47,7 @@ a{
     color: #B99053;
 }
 
-.icones{
+.cabecalho .icones{
     display: flex;
     align-items: center;
     gap: 20px;
@@ -399,4 +399,56 @@ hr{
     color: white;
     text-decoration: none;
     font-size: 12px;
+}
+/* Conteúdo interativo do carrinho. */
+.parte2 { width: min(calc(100% - 48px), 1500px); margin: 38px auto 20px; justify-content: space-between; gap: 20px; align-items: baseline; }
+.parte2 h1 { font-size: clamp(30px, 4vw, 44px); }
+.acoes-carrinho { display: flex; align-items: center; gap: 18px; }
+.parte2 h4 { color: #705c52; font-size: 14px; font-weight: 400; }
+.acoes-carrinho button { min-height: 38px; padding: 0 14px; border: 1px solid #8f8177; border-radius: 20px; background: #fffdf9; color: #382018; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.acoes-carrinho button:hover { border-color: #26110c; background: #26110c; color: #fff; }
+.acoes-carrinho button[hidden] { display: none; }
+.carrinho { width: min(calc(100% - 48px), 1500px); grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 28px; margin: 0 auto 40px; padding: 8px 0; }
+.carrinho .produtos { min-width: 0; }
+.carrinho .frete2 { width: 100%; margin: 0 0 16px; }
+.carrinho .lista-carrinho { display: flex; flex-direction: column; gap: 12px; }
+.carrinho .item-carrinho { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px; border: 1px solid #ded4c8; background: #fffdf9; }
+.carrinho .item-carrinho > img { width: 86px; height: 86px; margin: 0; object-fit: cover; border: 1px solid #e3ddd6; }
+.carrinho .detalhes-item { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.carrinho .detalhes-item h3 { margin: 0; color: #26110c; font-family: "Montserrat", Arial, sans-serif; font-size: 16px; letter-spacing: .3px; }
+.carrinho .detalhes-item p { margin: 0; color: #83776e; font-size: 12px; }
+.carrinho .detalhes-item strong { margin-top: 4px; color: #26110c; font-size: 15px; }
+.carrinho .quantidade-item { display: flex; align-items: center; gap: 7px; }
+.carrinho .quantidade-item button:not(.remover-item) { display: inline-flex; flex: 0 0 32px; align-items: center; justify-content: center; width: 32px; min-width: 32px; height: 32px; margin: 0; padding: 0; border: 1px solid #c9c2bb; border-radius: 4px; background: #fffdf9; color: #26110c; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+.carrinho .quantidade-item button:not(.remover-item):hover { border-color: #b99053; background: #f7f1e8; }
+.carrinho .quantidade-item .remover-item { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: auto; min-width: 76px; height: 32px; margin: 0 0 0 4px; padding: 0 12px; border: 1px solid #d5c7bb; border-radius: 18px; background: #fffdf9; color: #6d342b; font-size: 12px; font-weight: 600; text-decoration: none; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.carrinho .quantidade-item .remover-item:hover { border-color: #8d3030; background: #8d3030; color: #fff; }
+.carrinho .estado-vazio { display: flex; min-height: 300px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px; text-align: center; }
+.carrinho .estado-vazio[hidden] { display: none; }
+.carrinho .estado-vazio img { width: 90px; height: 90px; margin: 0; object-fit: contain; }
+.carrinho .estado-vazio h3, .carrinho .estado-vazio h1, .carrinho .estado-vazio p { margin: 0; }
+.carrinho .estado-vazio h3 { color: #9b7b60; font-size: 16px; }
+.carrinho .estado-vazio h1 { color: #26110c; font-size: 24px; }
+.carrinho .estado-vazio p { max-width: 460px; color: #705c52; font-size: 14px; line-height: 1.5; }
+.carrinho .estado-vazio a { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; margin-top: 6px; padding: 0 22px; background: #2e1a14; color: #fff; }
+.carrinho .resumo { min-height: 0; align-self: start; border: 1px solid #ded4c8; }
+.carrinho .finalizar:disabled { opacity: .5; cursor: not-allowed; }
+.carrinho .pagamento { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.carrinho .pagamento label { color: #49352b; font-size: 13px; }
+.carrinho .pagamento select { width: 100%; height: 36px; padding: 0 9px; border: 1px solid #c4b6a5; background: #fff; color: #26110c; }
+.carrinho .recebimento { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }
+.carrinho .recebimento label { color: #49352b; font-size: 13px; }
+.carrinho .recebimento select { width: 100%; height: 36px; padding: 0 9px; border: 1px solid #c4b6a5; background: #fff; color: #26110c; }
+.carrinho .entrega[hidden] { display: none; }
+.carrinho .pagamento-momento { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.carrinho .pagamento-momento label { color: #49352b; font-size: 13px; }
+.carrinho .pagamento-momento select { width: 100%; height: 36px; padding: 0 9px; border: 1px solid #c4b6a5; background: #fff; color: #26110c; }
+.carrinho .mensagem-carrinho { margin: 14px 0 0; padding: 10px; background: #f1e7d8; color: #49352b; font-size: 12px; line-height: 1.45; }
+.carrinho .mensagem-carrinho.erro { background: #f7e5e3; color: #8d3030; }
+@media (max-width: 850px) { .carrinho { grid-template-columns: 1fr; } .carrinho .resumo { width: 100%; } }
+@media (max-width: 560px) { .parte2, .carrinho { width: calc(100% - 32px); } .parte2 { flex-direction: column; align-items: flex-start; margin-top: 28px; } .acoes-carrinho { width: 100%; justify-content: space-between; gap: 10px; } .carrinho .item-carrinho { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 10px; } .carrinho .item-carrinho > img { width: 64px; height: 64px; } .carrinho .detalhes-item h3 { font-size: 13px; } .carrinho .quantidade-item { grid-column: 2; justify-self: start; flex-wrap: wrap; } .carrinho .estado-vazio { min-height: 260px; padding: 20px 8px; } }
+.carrinho .add-carrinho.adicionado-carrinho { background: #705c52; color: #fff; }
+
+@media (max-width: 560px) {
+    .cabecalho .icones { gap: 14px; }
 }

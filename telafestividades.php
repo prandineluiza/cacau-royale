@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/festividades.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 <body>
     
@@ -17,7 +18,7 @@
     <div class="comeco">
 
         <div class="img1">
-            <img src="Imagens/Imagem projeto Cacau Show 5.jpg" alt="">
+            <img src="imagens/chocolate_tamanho_referencia.png" alt="">
         </div>
 
         <div class="descricao">
@@ -49,7 +50,7 @@
         <div class="fotos">
 
             <div class="produto">
-                <img src="Imagens/Imagem projeto Cacau Show 6.png" alt="">
+                <img src="imagens/Imagem projeto Cacau Show 6.png" alt="">
 
                 <div class="texto">
                     <h2>Felicitações</h2>
@@ -58,7 +59,7 @@
             </div>
 
             <div class="produto">
-                <img src="Imagens/Imagem projeto Cacau Show 2.jpg" alt="">
+                <img src="imagens/Imagem projeto Cacau Show 2.jpg" alt="">
 
                 <div class="texto">
                     <h2>Valorização</h2>
@@ -68,7 +69,7 @@
             </div>
 
             <div class="produto">
-                <img src="Imagens/Imagem projeto Cacau Show.jpg" alt="">
+                <img src="imagens/Imagem projeto Cacau Show.jpg" alt="">
 
                 <div class="texto">
                     <h2>Juntos em sintonia</h2>
@@ -89,7 +90,7 @@
 
             <div class="produtos">
 
-                <img src="Imagens/Imagem projeto Cacau Show 3.jpg" alt="">
+                <img src="imagens/Imagem projeto Cacau Show 3.jpg" alt="">
 
                 <div class="frase">
                     <h2>EDIÇÃO LIMITADA</h2>
@@ -98,29 +99,29 @@
                 <h2>Bom Bom Royale</h2>
                 <h4>R$ 119,99</h4>
 
-                <button>Adicionar ao carrinho</button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0010" data-name="Bom Bom Royale" data-price="119.99" data-image="imagens/BomBom.png">Adicionar ao carrinho</button>
 
             </div>
 
             <div class="produtos">
 
-                <img src="Imagens/Imagem projeto Cacau Show 7.jpg" alt="">
+                <img src="imagens/Imagem projeto Cacau Show 7.jpg" alt="">
 
                 <h2>Diversidade saborosa</h2>
                 <h4>R$ 65,99</h4>
 
-                <button>Adicionar ao carrinho</button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0011" data-name="Diversidade sabo." data-price="65.99" data-image="imagens/diversidade img.png">Adicionar ao carrinho</button>
 
             </div>
 
             <div class="produtos">
 
-                <img src="Imagens/Imagem projeto Cacau Show 4.jpg" alt="">
+                <img src="imagens/Imagem projeto Cacau Show 4.jpg" alt="">
 
                 <h2>Explosão merengue</h2>
                 <h4>R$ 80,00</h4>
 
-                <button>Adicionar ao carrinho</button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0012" data-name="Explosão Merengue" data-price="80.00" data-image="imagens/explosao img.png">Adicionar ao carrinho</button>
 
             </div>
 
@@ -130,5 +131,6 @@
 
     <?php include "./view/footer.php"?>
 
+<script src="js/carrinho.js" defer></script>
 </body>
 </html>

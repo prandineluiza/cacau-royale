@@ -6,7 +6,7 @@ $produtos = [
         "nome" => "Macarrons",
         "preco" => 2999,
         "estoque" => 25,
-        "imagem" => "imgs/choco-1.png",
+        "imagem" => "imagens/macarrons img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -15,7 +15,7 @@ $produtos = [
         "nome" => "Caixa - Chocolate",
         "preco" => 4999,
         "estoque" => 12,
-        "imagem" => "imgs/choco-2.png",
+        "imagem" => "imagens/chocolate.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -24,7 +24,7 @@ $produtos = [
         "nome" => "Tablete - Flor. negra",
         "preco" => 3999,
         "estoque" => 30,
-        "imagem" => "imgs/choco-3.png",
+        "imagem" => "imagens/tablete img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -33,7 +33,7 @@ $produtos = [
         "nome" => "Coleção Royale",
         "preco" => 24999,
         "estoque" => 4,
-        "imagem" => "imgs/choco-4.png",
+        "imagem" => "imagens/colecao royale img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -42,7 +42,7 @@ $produtos = [
         "nome" => "Amor em camadas",
         "preco" => 16999,
         "estoque" => 8,
-        "imagem" => "imgs/choco-5.png",
+        "imagem" => "imagens/amor em camadas.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -51,7 +51,7 @@ $produtos = [
         "nome" => "Coleção Amore",
         "preco" => 19990,
         "estoque" => 10,
-        "imagem" => "imgs/choco-6.png",
+        "imagem" => "imagens/colecao amore img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -60,7 +60,7 @@ $produtos = [
         "nome" => "Sweet Royale",
         "preco" => 24999,
         "estoque" => 27,
-        "imagem" => "imgs/choco-7.png",
+        "imagem" => "imagens/sweet img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -69,7 +69,7 @@ $produtos = [
         "nome" => "Bella Dolce",
         "preco" => 24999,
         "estoque" => 15,
-        "imagem" => "imgs/choco-8.png",
+        "imagem" => "imagens/bella img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -78,7 +78,7 @@ $produtos = [
         "nome" => "Gold Collection",
         "preco" => 19090,
         "estoque" => 8,
-        "imagem" => "imgs/choco-9.png",
+        "imagem" => "imagens/gold img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -87,7 +87,7 @@ $produtos = [
         "nome" => "Bom bom Royale",
         "preco" => 11999,
         "estoque" => 6,
-        "imagem" => "imgs/choco-10.png",
+        "imagem" => "imagens/BomBom.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -96,7 +96,7 @@ $produtos = [
         "nome" => "Diversidade sabo.",
         "preco" => 6599,
         "estoque" => 9,
-        "imagem" => "imgs/choco-11.png",
+        "imagem" => "imagens/diversidade img.png",
         "status" => "Ativo"
     ],
     (object) [
@@ -105,7 +105,7 @@ $produtos = [
         "nome" => "Explosão Merengue",
         "preco" => 7999,
         "estoque" => 5,
-        "imagem" => "imgs/choco-12.png",
+        "imagem" => "imagens/explosao img.png",
         "status" => "Ativo"
     ],
 ];

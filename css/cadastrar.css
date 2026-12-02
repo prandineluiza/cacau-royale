@@ -145,3 +145,166 @@ body{
         text-decoration: underline;
     }
 }
+/* Ajustes de largura e alinhamento da tela de cadastro. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #fff8ef;
+    color: #26110c;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.topo {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 0;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topo h3 {
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.topo a {
+    color: #26110c;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.topo a:hover {
+    color: #b99053;
+}
+
+.inicio h2,
+.inicio p {
+    width: min(calc(100% - 48px), 1232px);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.inicio h2 {
+    margin-top: 28px;
+    color: #26110c;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.inicio p {
+    margin-top: 8px;
+    color: #83776e;
+    font-size: 14px;
+}
+
+.inicio hr {
+    width: calc(100% - 48px);
+    max-width: 1280px;
+    margin: 24px auto 0;
+    background: #c9c2bb;
+}
+
+.infomacoes {
+    width: 100%;
+    padding: 24px;
+}
+
+.formulario {
+    width: min(100%, 1000px);
+    gap: 20px;
+}
+
+.campo label {
+    color: #26110c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.campo input {
+    width: 100%;
+    height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #c9c2bb;
+    border-radius: 0;
+    color: #382018;
+    font: inherit;
+    font-size: 13px;
+}
+
+.campo input:focus {
+    border-color: #a58b75;
+    outline: 2px solid #a58b7533;
+}
+
+.senha,
+.inputSenha,
+.inputSenha input {
+    width: 100%;
+}
+
+.inputSenha button {
+    right: 12px;
+}
+
+.formulario .final {
+    width: 100%;
+}
+
+.formulario .final button {
+    width: 100%;
+    height: 42px;
+    margin-top: 4px;
+    border: 0;
+    background: #2e1a14;
+    color: #fff;
+    font-size: 13px;
+}
+
+.complemento {
+    padding: 18px 24px 32px;
+}
+
+.complemento h2 {
+    margin-top: 0;
+    color: #83776e;
+    font-size: 14px;
+}
+
+.complemento span {
+    color: #26110c;
+}
+
+@media (max-width: 560px) {
+    .topo {
+        padding: 24px 20px 0;
+    }
+
+    .inicio h2,
+    .inicio p {
+        width: calc(100% - 40px);
+    }
+
+    .inicio hr {
+        width: calc(100% - 40px);
+        margin-top: 20px;
+    }
+
+    .infomacoes {
+        padding: 20px;
+    }
+
+    .formulario {
+        gap: 18px;
+    }
+
+    .complemento {
+        padding: 12px 20px 28px;
+    }
+}

@@ -43,8 +43,6 @@ label{
     display: flex;
     align-items: center;
     flex-direction: column;
-    padding-top: 50px;
-    padding: 30px;
     gap: 20px;
     margin: 0 50px 50px;
 }
@@ -176,5 +174,341 @@ input::placeholder {
     .cadastrado{
         background-color: #2E1A14;
         color: #fff;
+    }
+}
+
+.editar-prod textarea {
+    width: min(1200px, 100%);
+    min-height: 90px;
+    padding: 10px;
+    border: 1px solid #00000080;
+    font: inherit;
+}
+
+.editar-prod {
+    width: min(calc(100% - 40px), 1200px);
+    margin: 0 auto 50px;
+    padding: 40px 0;
+}
+
+.editar-prod input:not([type="checkbox"]) {
+    width: 100%;
+}
+
+.editar-prod .valores-prod {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+}
+
+.editar-prod .valores-prod > div,
+.editar-prod .valores-prod > div input,
+.editar-prod .prod-ativo,
+.editar-prod textarea {
+    width: 100%;
+}
+
+.mensagem-form {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 14px 18px;
+    background: #f7e5e3;
+    color: #8d3030;
+}
+
+@media (max-width: 900px) {
+    .head {
+        justify-content: space-between;
+        gap: 18px;
+    }
+
+    .editar-prod {
+        width: 100%;
+        margin: 0;
+        padding: 24px;
+    }
+
+    .editar-prod input:not([type="checkbox"]) {
+        width: 100%;
+    }
+
+    .valores-prod {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .valores-prod > div {
+        flex: 1 1 260px;
+    }
+
+    .valores-prod > div input,
+    .prod-ativo {
+        width: 100%;
+    }
+}
+
+/* Ajustes de dimensÃ£o e alinhamento da tela de ediÃ§Ã£o. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    background: #fff8ef;
+    color: #26110c;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.head,
+.editar-prod {
+    width: 100%;
+    max-width: none;
+    margin-right: auto;
+    margin-left: auto;
+    background: #fff8ef;
+    border-right: 0;
+    border-left: 0;
+}
+
+.head {
+    min-height: 92px;
+    margin-top: 0;
+    padding: 20px 32px;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #d8d1ca;
+    border-bottom: 1px solid #c9c2bb;
+}
+
+.head .esc-novo {
+    gap: 6px;
+}
+
+.head .esc-novo p {
+    color: #b99053;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.head .esc-novo h1 {
+    color: #26110c;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.head > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.head img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.editar-prod {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 0;
+    padding: 18px 24px 0;
+    border: 0;
+    border-top: 0;
+}
+
+.editar-prod > input[type="hidden"] {
+    display: none;
+}
+
+.editar-prod .inf-prod,
+.editar-prod .img-prod {
+    width: min(100%, 1280px);
+    margin: 0;
+    gap: 0;
+}
+
+.editar-prod .inf-prod label + input,
+.editar-prod .img-prod label + input {
+    margin-top: 6px;
+}
+
+.editar-prod .inf-prod input + label {
+    margin-top: 20px;
+}
+
+.editar-prod label {
+    color: #17120f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.editar-prod input:not([type="checkbox"]) {
+    width: 100%;
+    max-width: 1280px;
+    height: 36px;
+    padding: 4px 9px;
+    border: 1px solid #c9c2bb;
+    border-radius: 0;
+    background: #fff;
+    color: #382018;
+    font-size: 13px;
+}
+
+.editar-prod input::placeholder {
+    padding-left: 0;
+    font-size: 13px;
+}
+
+.editar-prod .valores-prod {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: min(100%, 1280px);
+    margin-top: 19px;
+}
+
+.editar-prod .valores-prod > div {
+    min-width: 0;
+    gap: 0;
+}
+
+.editar-prod .valores-prod label + input {
+    margin-top: 6px;
+}
+
+.editar-prod .valores-prod + .valores-prod {
+    margin-top: 18px;
+}
+
+.editar-prod .img-prod {
+    margin-top: 20px;
+}
+
+.editar-prod .prod-ativo {
+    min-height: 58px;
+    align-items: center;
+    width: min(100%, 1280px);
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid #c9c2bb;
+    background: #fff;
+}
+
+.editar-prod .pd-ativo h2 {
+    padding: 0;
+    color: #17120f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.editar-prod .pd-ativo p {
+    margin: 2px 0 0;
+    color: #83776e;
+    font-size: 13px;
+}
+
+.editar-prod .switch {
+    display: flex;
+    width: auto;
+    align-items: center;
+}
+
+.editar-prod .switch input.check {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    margin: 0;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: #aaa19a;
+    cursor: pointer;
+}
+
+.editar-prod .switch input.check::before {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+    transition: transform 160ms ease;
+}
+
+.editar-prod .switch input.check:checked {
+    background: #2e1a14;
+}
+
+.editar-prod .switch input.check:checked::before {
+    transform: translateX(16px);
+}
+
+.editar-prod .botoes {
+    gap: 18px;
+    margin: 18px 0 0;
+}
+
+.editar-prod .botoes .cancel,
+.editar-prod .botoes .cadastrado {
+    width: 140px;
+    height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.editar-prod .botoes .cancel {
+    background: #705c52;
+}
+
+.editar-prod .botoes .cadastrado {
+    background: #2e1a14;
+}
+
+.mensagem-form {
+    width: min(91%, 900px);
+    margin: 0 auto 12px;
+}
+
+@media (max-width: 560px) {
+    body {
+        padding-top: 0;
+    }
+
+    .head,
+    .editar-prod,
+    .mensagem-form {
+        width: 100%;
+    }
+
+    .head {
+        padding: 20px 24px;
+    }
+
+    .editar-prod {
+        padding: 18px 16px 0;
+    }
+
+    .editar-prod .valores-prod {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .editar-prod .prod-ativo {
+        gap: 8px;
+    }
+
+    .editar-prod .botoes {
+        margin-top: 18px;
     }
 }

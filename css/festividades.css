@@ -2,10 +2,16 @@
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 a{
     text-decoration: none;
+}
+
+body{
+     background-color: #FFF8EF;
+    font-family: "Inter", sans-serif;
 }
 
 .frete{
@@ -18,85 +24,58 @@ a{
     padding: 10px;
 }
 
-.cabecalho{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #F7F1E8;
-    img{
-        width: 200px;
-        margin-top: 10px;
-        margin-left: 50px;
-    }
-    a{
-        color: #26110C;
-        font-weight:500;
-        letter-spacing: 2px;
-        font-size: 14px;
-        &:hover{
-            color: #B99053;
-        }
-    }
-   
-}
-
-.icones{
-    margin-right: 40px;
-    img{
-        width: 20px;
-        height: 20px;
-        cursor: pointer;
-    }
-}
-
-.menu{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 55px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;  
-    position: absolute;
-    top: 10%;
-    left: 35%;
-     
-}
-
-.menu a.ativo {
-    color: #c58b36;
-}
-
 .comeco {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 85px;
-    padding: 35px 20px;
+    gap: clamp(32px, 7vw, 100px);
+    padding: 48px clamp(20px, 5vw, 72px);
 }
 
 .comeco img {
-    width: 350px;
-    height: 450px;
-    object-fit: cover;
+    display: block;
+    width: min(330px, 100%);
+   
 }
 
 .comeco p {
-    width: 500px;
-    font-size: 23px;
+    max-width: 500px;
+    font-size: 18px;
 }
 
 .descricao {
     display: flex;
-    gap: 20px;
+    gap: 10px;
     flex-direction: column;
+    p{
+    color: #7c7268;
+    font-family: 'times new roman', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    line-height: 1.38;
+    max-width: 470px;
+    text-align: left;
+    }
 }
 
 .descricao h4 {
-    color: #A66B38;
-    font-size: 20px;
+    color: #b96a35;
+    font-size: 15px;
+    font-weight: normal;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    margin-top: -30px;
 }
 
 .descricao h2 {
-    font-size: 30px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: #382018;
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
 
 .meio {
@@ -247,6 +226,65 @@ a{
 
 .produtos h4 {
     font-family: 'Montserrat', sans-serif;
+}
+
+@media (max-width: 1200px) {
+    .comeco {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .descricao {
+        align-items: center;
+    }
+
+    .fotos,
+    .fotografias {
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .comeco {
+        padding: 32px 20px;
+    }
+
+    .descricao h4 {
+        margin: 0 0 10px;
+    }
+
+    .descricao h2 {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .descricao p {
+        font-size: 16px;
+    }
+
+    .produto img,
+    .produto button,
+    .produtos img,
+    .produtos button {
+        width: min(350px, calc(100vw - 40px));
+    }
+
+    .produto img {
+        height: 390px;
+    }
+
+    .produtos img {
+        height: 350px;
+    }
+
+    .final {
+        padding: 24px 20px;
+    }
+
+    .final h1 {
+        font-size: 36px;
+    }
 }
 
 .rodape {

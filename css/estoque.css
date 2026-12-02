@@ -494,3 +494,726 @@ input[type="range"]::-moz-range-thumb {
         grid-template-columns: 1fr;
     }
 }
+
+.admin-estoque > .info {
+    margin-top: 44px;
+}
+
+.admin-estoque > hr {
+    margin-top: 28px;
+}
+
+.filtros-estoque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 22px;
+}
+
+.filtros-estoque .botoes {
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.filtros-estoque .botao {
+    margin: 0;
+}
+
+.filtro-estoque.ativo {
+    color: #fff;
+    background: #b99053;
+    border-color: #b99053;
+}
+
+.pesquisa {
+    margin: 0;
+    width: min(100%, 320px);
+}
+
+.barra-container input[type="range"] {
+    display: block;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #b99053 0%, #b99053 var(--percentual), #e3ded5 var(--percentual), #e3ded5 100%);
+    opacity: 1;
+    cursor: default;
+}
+
+.barra-container input[type="range"]::-webkit-slider-runnable-track {
+    height: 12px;
+    background: transparent;
+}
+
+.barra-container input[type="range"]::-moz-range-track {
+    height: 12px;
+    background: transparent;
+}
+
+.card-estoque .status.baixo {
+    background: #f6e1dc;
+    color: #b8563f;
+}
+
+.card-estoque .status.normal {
+    background: #f1e7d8;
+    color: #705c52;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.ajuste-estoque {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ajuste-estoque .btn-menos {
+    width: 36px;
+    height: 36px;
+}
+
+.ajuste-estoque .btn-mais {
+    width: auto;
+    min-height: 36px;
+    padding: 0 12px;
+    color: #fff;
+    background: #b99053;
+    border: 1px solid #b99053;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-editar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 10px;
+    text-decoration: none;
+}
+
+.card-estoque[hidden] {
+    display: none;
+}
+
+.mensagem-admin,
+.vazio-admin {
+    max-width: 1120px;
+    margin: 18px auto;
+    padding: 14px 18px;
+    color: #2e1a14;
+    background: #f1e7d8;
+}
+
+@media (max-width: 700px) {
+    .filtros-estoque {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pesquisa {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+/* Tons mais escuros nos detalhes antes verdes. */
+.filtro-estoque.ativo {
+    background: #705c52;
+    border-color: #705c52;
+}
+
+.barra-container input[type="range"] {
+    background: linear-gradient(to right, #705c52 0%, #705c52 var(--percentual), #e3ded5 var(--percentual), #e3ded5 100%);
+}
+
+.card-estoque .status.normal {
+    background: #e7d8c7;
+    color: #5a3b2e;
+}
+
+.ajuste-estoque .btn-mais {
+    background: #705c52;
+    border-color: #705c52;
+}
+
+/* Cor escolhida para os detalhes de estoque. */
+.filtro-estoque.ativo {
+    background: #9b7b60;
+    border-color: #9b7b60;
+}
+
+.barra-container input[type="range"] {
+    background: linear-gradient(to right, #9b7b60 0%, #9b7b60 var(--percentual), #e3ded5 var(--percentual), #e3ded5 100%);
+}
+
+.card-estoque .status.normal {
+    background: #9b7b60;
+    color: #fff;
+}
+
+.ajuste-estoque .btn-mais {
+    background: #9b7b60;
+    border-color: #9b7b60;
+}
+
+/* Cards menores e mais espaço entre as duas colunas. */
+.lista-estoque {
+    width: min(calc(100% - 32px), 1040px);
+    padding: 24px;
+    column-gap: 72px;
+    row-gap: 32px;
+    margin: 24px auto;
+}
+
+.lista-estoque .card-estoque {
+    padding: 20px 22px 16px;
+}
+
+.lista-estoque .produto-img {
+    width: 76px;
+    height: 76px;
+}
+
+.lista-estoque .produto-info h2 {
+    font-size: 17px;
+}
+
+.lista-estoque .quantidade {
+    margin-top: 14px;
+    font-size: 16px;
+}
+
+.lista-estoque .barra-container {
+    margin: 22px 0 13px;
+}
+
+.lista-estoque .estoque-minimo {
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .lista-estoque {
+        column-gap: 0;
+        row-gap: 20px;
+    }
+}
+
+/* Estrutura compacta da lista de estoque conforme a referência. */
+.filtros-estoque {
+    max-width: 960px;
+    margin: 16px auto 12px;
+    padding: 0 20px;
+    gap: 14px;
+}
+
+.filtros-estoque .botoes {
+    gap: 8px;
+}
+
+.filtros-estoque .botao {
+    width: auto;
+    min-width: 70px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid #cfc5bb;
+    background: #fffaf4;
+    color: #2e1a14;
+    font-size: 11px;
+}
+
+.filtros-estoque .botao:hover {
+    transform: none;
+}
+
+.filtros-estoque .filtro-estoque.ativo {
+    background: #9b7b60;
+    border-color: #9b7b60;
+    color: #fff;
+}
+
+.filtros-estoque .pesquisa {
+    width: min(44%, 300px);
+    height: 30px;
+    margin: 0;
+    padding: 0 8px;
+}
+
+.filtros-estoque .pesquisa span {
+    font-size: 17px;
+}
+
+.filtros-estoque .pesquisa input,
+.filtros-estoque .pesquisa input::placeholder {
+    font-size: 10px;
+}
+
+.lista-estoque {
+    width: min(calc(100% - 40px), 960px);
+    padding: 8px 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 12px;
+    margin: 12px auto 30px;
+}
+
+.lista-estoque .card-estoque {
+    min-height: 90px;
+    padding: 10px 12px 8px;
+    border: 1px solid #e3ddd6;
+    box-shadow: none;
+}
+
+.lista-estoque .produto-topo {
+    align-items: center;
+    gap: 8px;
+}
+
+.lista-estoque .produto-img {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #26110c;
+    border-radius: 3px;
+}
+
+.lista-estoque .produto-info {
+    min-width: 0;
+}
+
+.lista-estoque .produto-info h2 {
+    overflow: hidden;
+    margin: 0 0 2px;
+    font-size: 10px;
+    letter-spacing: .6px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lista-estoque .codigo {
+    font-size: 7px;
+    letter-spacing: .4px;
+}
+
+.lista-estoque .quantidade {
+    margin: 3px 0 0 2px;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.lista-estoque .status {
+    top: 0;
+    right: 0;
+    padding: 2px 7px;
+    font-size: 7px;
+}
+
+.lista-estoque .status.normal {
+    background: #d9eadb;
+    color: #39734a;
+}
+
+.lista-estoque .barra-container {
+    display: block;
+    margin: 8px 0 5px;
+}
+
+.lista-estoque .barra-container input[type="range"] {
+    height: 4px;
+    border: 0;
+    border-radius: 0;
+}
+
+.lista-estoque .produto-rodape {
+    min-height: 20px;
+    padding: 4px 0 0;
+    border-top: 1px solid #d8d1ca;
+}
+
+.lista-estoque .estoque-minimo {
+    font-size: 7px;
+    letter-spacing: .2px;
+}
+
+.lista-estoque .controles {
+    flex-wrap: nowrap;
+    gap: 4px;
+}
+
+.lista-estoque .ajuste-estoque {
+    gap: 3px;
+}
+
+.lista-estoque .ajuste-estoque .btn-menos,
+.lista-estoque .ajuste-estoque .btn-mais,
+.lista-estoque .btn-editar {
+    min-height: 18px;
+    height: 18px;
+    font-size: 7px;
+}
+
+.lista-estoque .ajuste-estoque .btn-menos {
+    width: 18px;
+    padding: 0;
+}
+
+.lista-estoque .ajuste-estoque .btn-mais {
+    width: auto;
+    padding: 0 5px;
+    border-radius: 0;
+    background: #2e1a14;
+    border-color: #2e1a14;
+}
+
+.lista-estoque .btn-editar {
+    padding: 0 3px;
+    font-size: 6px;
+}
+
+@media (max-width: 560px) {
+    .filtros-estoque {
+        flex-direction: row;
+        align-items: center;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .filtros-estoque .botoes {
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    .filtros-estoque .botao {
+        min-width: 0;
+        padding: 0 6px;
+        font-size: 9px;
+    }
+
+    .filtros-estoque .pesquisa {
+        width: 42%;
+        min-width: 95px;
+    }
+
+    .lista-estoque {
+        width: calc(100% - 24px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 10px;
+    }
+
+    .lista-estoque .card-estoque {
+        padding: 8px 7px 6px;
+    }
+
+    .lista-estoque .produto-rodape {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 380px) {
+    .lista-estoque {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Preserva a paleta marrom escolhida para os detalhes de estoque. */
+.lista-estoque .status.normal {
+    background: #eadfd2;
+    color: #5a3b2e;
+}
+
+.lista-estoque .ajuste-estoque .btn-mais {
+    background: #9b7b60;
+    border-color: #9b7b60;
+}
+
+/* Cards mais altos e estreitos, centralizados em duas colunas. */
+.lista-estoque {
+    width: min(calc(100% - 48px), 1480px);
+    grid-template-columns: repeat(2, minmax(0, 700px));
+    justify-content: center;
+    column-gap: 28px;
+    row-gap: 18px;
+    padding: 12px 0;
+}
+
+.lista-estoque .card-estoque {
+    min-height: 145px;
+    padding: 16px 16px 12px;
+}
+
+.lista-estoque .produto-topo {
+    min-height: 46px;
+}
+
+.lista-estoque .produto-img {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+}
+
+.lista-estoque .barra-container {
+    margin: 14px 0 10px;
+}
+
+.lista-estoque .produto-rodape {
+    min-height: 28px;
+    padding-top: 7px;
+}
+
+@media (max-width: 560px) {
+    .lista-estoque {
+        width: calc(100% - 24px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 12px;
+    }
+
+    .lista-estoque .card-estoque {
+        min-height: 145px;
+        padding: 12px 8px 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .lista-estoque {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Cards ainda mais estreitos e altos. */
+.lista-estoque {
+    width: min(calc(100% - 48px), 1160px);
+    grid-template-columns: repeat(2, minmax(0, 550px));
+    column-gap: 32px;
+    row-gap: 20px;
+}
+
+.lista-estoque .card-estoque {
+    min-height: 180px;
+    padding: 20px 18px 14px;
+}
+
+.lista-estoque .produto-topo {
+    min-height: 54px;
+}
+
+.lista-estoque .barra-container {
+    margin: 20px 0 14px;
+}
+
+.lista-estoque .produto-rodape {
+    min-height: 32px;
+    padding-top: 9px;
+}
+
+@media (max-width: 560px) {
+    .lista-estoque {
+        width: calc(100% - 24px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+    }
+
+    .lista-estoque .card-estoque {
+        min-height: 160px;
+        padding: 12px 8px 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .lista-estoque {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Informações mais legíveis nos cards de estoque. */
+.lista-estoque .produto-img {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+}
+
+.lista-estoque .produto-info h2 {
+    font-size: 15px;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+}
+
+.lista-estoque .codigo {
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.lista-estoque .quantidade {
+    margin-top: 7px;
+    font-size: 14px;
+    letter-spacing: .7px;
+}
+
+.lista-estoque .status {
+    padding: 3px 9px;
+    font-size: 9px;
+}
+
+.lista-estoque .estoque-minimo {
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+.lista-estoque .ajuste-estoque .btn-menos,
+.lista-estoque .ajuste-estoque .btn-mais,
+.lista-estoque .btn-editar {
+    min-height: 25px;
+    height: 25px;
+    font-size: 9px;
+}
+
+.lista-estoque .ajuste-estoque .btn-menos {
+    width: 25px;
+}
+
+.lista-estoque .ajuste-estoque .btn-mais {
+    padding: 0 8px;
+}
+
+.lista-estoque .btn-editar {
+    padding: 0 5px;
+    font-size: 8px;
+}
+
+@media (max-width: 560px) {
+    .lista-estoque .produto-img {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .lista-estoque .produto-info h2 {
+        font-size: 12px;
+    }
+
+    .lista-estoque .quantidade {
+        font-size: 12px;
+    }
+}
+
+/* Aumento adicional das informações dos cards. */
+.lista-estoque .card-estoque {
+    min-height: 200px;
+    padding: 22px 20px 16px;
+}
+
+.lista-estoque .produto-topo {
+    min-height: 70px;
+    gap: 12px;
+}
+
+.lista-estoque .produto-img {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+}
+
+.lista-estoque .produto-info h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.lista-estoque .codigo {
+    font-size: 12px;
+}
+
+.lista-estoque .quantidade {
+    margin-top: 9px;
+    font-size: 17px;
+}
+
+.lista-estoque .status {
+    padding: 4px 11px;
+    font-size: 10px;
+}
+
+.lista-estoque .barra-container {
+    margin: 22px 0 16px;
+}
+
+.lista-estoque .barra-container input[type="range"] {
+    height: 6px;
+}
+
+.lista-estoque .produto-rodape {
+    min-height: 38px;
+    padding-top: 11px;
+}
+
+.lista-estoque .estoque-minimo {
+    font-size: 13px;
+}
+
+.lista-estoque .ajuste-estoque .btn-menos,
+.lista-estoque .ajuste-estoque .btn-mais,
+.lista-estoque .btn-editar {
+    min-height: 30px;
+    height: 30px;
+    font-size: 11px;
+}
+
+.lista-estoque .ajuste-estoque .btn-menos {
+    width: 30px;
+}
+
+.lista-estoque .ajuste-estoque .btn-mais {
+    padding: 0 10px;
+}
+
+.lista-estoque .btn-editar {
+    padding: 0 7px;
+    font-size: 9px;
+}
+
+@media (max-width: 560px) {
+    .lista-estoque .card-estoque {
+        min-height: 185px;
+        padding: 14px 9px 10px;
+    }
+
+    .lista-estoque .produto-img {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .lista-estoque .produto-info h2 {
+        font-size: 13px;
+    }
+
+    .lista-estoque .codigo {
+        font-size: 10px;
+    }
+
+    .lista-estoque .quantidade {
+        font-size: 13px;
+    }
+
+    .lista-estoque .estoque-minimo {
+        font-size: 10px;
+    }
+}
+
+/* Remove o contorno dourado de foco somente na busca do estoque. */
+.filtros-estoque .pesquisa input:focus-visible {
+    outline: none;
+    outline-offset: 0;
+    box-shadow: none;
+}

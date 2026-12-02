@@ -1,63 +1,301 @@
-*{
+:root {
+    --cacau: #26110c;
+    --cacau-texto: #2e1a14;
+    --dourado: #b99053;
+    --creme: #f7f1e8;
+    --branco: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
-    padding: 0;
+    background: #fff8ef;
+    font-family: "Inter", system-ui, sans-serif;
 }
 
-.frete{
-    background-color: #26110C;
-    color: #B99053;
-    font-size: 13px;
-    text-align: center;
-    font-family: system-ui, sans-serif;
-    font-weight: 500;
-    padding: 10px;
-}
-
-.cabecalho{
+.aviso-frete {
     display: flex;
-    justify-content: space-between;
+    min-height: 34px;
     align-items: center;
-    background-color: #F7F1E8;
-    padding: 10px 50px;
-}
-
-.cabecalho img{
-    width: 200px;
-    margin-top: 10px;
-}
-
-.cabecalho a{
-    color: #26110C;
-    font-weight: 500;
-    letter-spacing: 2px;
+    justify-content: center;
+    padding: 6px 16px;
+    background: var(--cacau);
+    color: var(--dourado);
     font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.cabecalho {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) auto minmax(120px, 1fr);
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    min-height: 112px;
+    padding: 16px clamp(24px, 3vw, 52px);
+    background: var(--creme);
+}
+
+.cabecalho.cabecalho--cliente {
+    min-height: 88px;
+    padding: 10px clamp(24px, 3vw, 52px);
+}
+
+.cabecalho.cabecalho--cliente .logo img {
+    width: clamp(180px, 16vw, 240px);
+}
+
+.cabecalho .logo {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+}
+
+.cabecalho .logo img {
+    display: block;
+    width: clamp(210px, 18vw, 300px);
+    max-width: 100%;
+    height: auto;
+}
+
+.cabecalho a {
+    color: var(--cacau-texto);
     text-decoration: none;
 }
 
-.cabecalho a:hover{
-    color: #B99053;
-}
-
-.icones{
+.menu {
     display: flex;
     align-items: center;
-    gap: 20px;
-}
-
-.icones img{
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-}
-
-.menu{
-    display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 55px;
+    gap: clamp(22px, 3.2vw, 56px);
     font-family: system-ui, sans-serif;
+    white-space: nowrap;
 }
 
-.menu a.ativo{
-    color: #c58b36;
+.menu a {
+    font-size: clamp(16px, 1.45vw, 24px);
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: color 160ms ease;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    color: var(--dourado);
+}
+
+.icones {
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 40px);
+}
+
+.icones > a:not(.loja-b) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icones img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.icones .avatar-adm {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #0e3f45;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.menu-conta {
+    position: relative;
+}
+
+.menu-conta summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    list-style: none;
+}
+
+.menu-conta summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-conta-opcoes {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 10px);
+    right: 0;
+    display: grid;
+    min-width: 160px;
+    padding: 6px;
+    border: 1px solid #ded4c8;
+    border-radius: 6px;
+    background: var(--branco);
+    box-shadow: 0 8px 20px rgb(38 17 12 / 12%);
+}
+
+.menu-conta-identidade {
+    margin: 0;
+    padding: 10px 12px;
+    border-bottom: 1px solid #ded4c8;
+    color: var(--cacau-texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.menu-conta-identidade small {
+    display: block;
+    margin-top: 3px;
+    color: #76695f;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.menu-conta-opcoes a {
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+.menu-conta-opcoes a:hover {
+    background: var(--creme);
+    color: var(--dourado);
+}
+
+.menu-conta-opcoes a.ativo {
+    background: var(--creme);
+    color: var(--cacau-texto);
+    font-weight: 600;
+}
+
+.icones .loja-b {
+    display: inline-flex;
+    min-width: 108px;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 20px;
+    border: 1px solid #8f8177;
+    border-radius: 24px;
+    background: var(--branco);
+    color: #111;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: border-color 160ms ease, color 160ms ease;
+}
+
+.icones .loja-b:hover {
+    border-color: var(--dourado);
+    color: var(--dourado);
+}
+
+@media (max-width: 1050px) {
+    .cabecalho {
+        grid-template-columns: 1fr auto;
+        gap: 18px 24px;
+        padding: 18px 24px;
+    }
+
+    .cabecalho.cabecalho--cliente {
+        min-height: 84px;
+        row-gap: 12px;
+        padding: 12px 24px;
+    }
+
+    .cabecalho .logo img {
+        width: clamp(180px, 28vw, 250px);
+    }
+
+    .menu {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-wrap: wrap;
+        gap: 14px 28px;
+    }
+
+    .icones {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 560px) {
+    .aviso-frete {
+        min-height: 32px;
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .cabecalho {
+        padding: 16px;
+    }
+
+    .cabecalho.cabecalho--cliente {
+        min-height: 0;
+        row-gap: 10px;
+        padding: 8px 16px;
+    }
+
+    .cabecalho.cabecalho--cliente .logo img {
+        width: min(44vw, 180px);
+    }
+
+    .cabecalho.cabecalho--cliente .menu {
+        gap: 8px 12px;
+    }
+
+    .cabecalho .logo img {
+        width: min(52vw, 210px);
+    }
+
+    .menu {
+        gap: 12px 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .icones {
+        gap: 14px;
+    }
+
+    .icones img {
+        width: 27px;
+        height: 27px;
+    }
+
+    .icones .avatar-adm {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .icones .loja-b {
+        min-width: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        font-size: 14px;
+    }
 }

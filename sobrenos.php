@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/sobrenos.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 
 <body>
@@ -21,10 +22,12 @@
         </div>
 
         <div class="historia">
+            
+             <h3>Nossa História</h3>
 
             <h1>Uma paixão que atravessa gerações</h1>
 
-            <h3>Nossa História</h3>
+           
             
             <div class="texto-historia">
 

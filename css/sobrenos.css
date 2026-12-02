@@ -75,8 +75,8 @@ body{
     max-width: 1150px;
     width: 90%;
     margin: 0 auto;
-    padding: 70px 0;
-    gap: 110px;
+    padding: 30px 0;
+    gap: 100px;
 }
 
 .img-equipe,
@@ -101,7 +101,7 @@ body{
 
 /* PRIMEIRA SEÇÃO - TEXTOS */
 .historia h1 {
-    font-family: Georgia, serif;
+    font-family: "Cormorant Garamond", serif;
     font-size: 36px;
     font-weight: normal;
     color: #382018;
@@ -112,7 +112,6 @@ body{
 .historia h3 {
     color: #b96a35;
     font-size: 15px;
-    font-weight: normal;
     font-style: italic;
     letter-spacing: 2px;
     margin-bottom: 28px;
@@ -329,14 +328,14 @@ hr {
 }
 
 .marca-rodape h1 {
-    font-family: Cormorant Garamond;
+    font-family: Georgia, serif;
     font-size: 46px;
     font-weight: normal;
     color: #c58a58;
 }
 
 .marca-rodape h3 {
-    font-size: 12px;
+    font-size: 10px;
     font-weight: normal;
     letter-spacing: 3px;
     color: #c58a58;
@@ -347,7 +346,7 @@ hr {
 }
 
 .marca-rodape p {
-    font-size: 17px;
+    font-size: 14px;
     color: #967d69;
     margin-top: 39px;
 }
@@ -372,7 +371,7 @@ hr {
 .atendimento-rodape a {
     color: #e8d5bd;
     text-decoration: none;
-    font-size: 23px;
+    font-size: 18px;
 }
 
 .rodape a {
@@ -404,7 +403,7 @@ hr {
 }
 
 .atendimento-rodape p {
-    font-size: 23px;
+    font-size: 18px;
     margin-right: 110px;
 }
 

@@ -177,3 +177,60 @@ header{
         cursor: pointer;
     }
 }
+
+.alteracao form {
+    display: inline;
+}
+
+.alteracao button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.descricao .pd-inativo {
+    padding: 7px;
+    border-radius: 22px;
+    background: #e4dfda;
+    color: #5d5149;
+}
+
+.mensagem-admin,
+.vazio-admin {
+    max-width: 1300px;
+    margin: 16px auto;
+    padding: 14px 18px;
+    background: #f1e7d8;
+    color: #382018;
+}
+
+@media (max-width: 1300px) {
+    .produtos-gerais {
+        padding: 40px;
+    }
+
+    .tabela {
+        overflow-x: auto;
+        width: calc(100% - 40px);
+        margin: 0 20px;
+    }
+
+    .colunas,
+    .prod {
+        min-width: 900px;
+    }
+}
+
+@media (max-width: 600px) {
+    .produtos-gerais {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 28px 20px;
+    }
+
+    .produtos-gerais a {
+        width: auto;
+        height: auto;
+    }
+}

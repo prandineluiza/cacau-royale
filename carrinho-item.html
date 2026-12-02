@@ -3,135 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrinho com item</title>
+    <title>Meu carrinho - Cacau Royale</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/carrinhoitem.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 <body>
-
-
-<div class="frete">
-    Frete grátis nas compras acima de R$ 249
-</div>
 <header class="cabecalho">
-    <img src="imagens/logo.png" alt="Logo Cacau Royale">
+    <a href="inicio.php" class="logo"><img src="imagens/logo.png" alt="Logo Cacau Royale"></a>
     <nav class="menu">
-        <a href="#">Início</a>
-        <a href="#">Sobre</a>
-        <a href="#">Festividades</a>
-        <a href="#">Compras</a>
+        <a href="inicio.php">Início</a><a href="sobrenos.php">Sobre</a><a href="telafestividades.php">Festividades</a><a href="compras.php">Compras</a>
     </nav>
     <div class="icones">
-        <img src="imagens/login.png" alt="Login">
-        <img src="imagens/carrinho.png" alt="Carrinho">
+        <a href="login.php" aria-label="Entrar"><img src="imagens/login.png" alt="Login"></a>
+        <a href="carrinho-item.html" aria-label="Carrinho"><img src="imagens/carrinho.png" alt="Carrinho"></a>
     </div>
 </header>
-<div class="inicio">
-    <h2>SUA SELEÇÃO AURORA</h2>
-</div>
+<div class="inicio"><h2>SUA SELEÇÃO ROYALE</h2></div>
 <div class="parte2">
     <h1>Meu carrinho</h1>
-    <h4>0 itens selecionados</h4>
+    <div class="acoes-carrinho">
+        <h4 id="quantidade-itens">0 itens selecionados</h4>
+        <button id="limpar-carrinho" type="button" hidden>Esvaziar carrinho</button>
+    </div>
 </div>
 <hr>
 <main class="carrinho">
-        <section class="produtos">
-            <div class="frete2">
-                <div class="informacao-frete">
-                    <p>Faltam R$ 249 para ganhar frete grátis !!!</p>
-                    <span>R$ 249</span>
-                </div>
-                <div class="barra-frete">
-                    <div class="progresso"></div>
-                </div>
-            </div>
-            <img src="Imagens/Icone carrinho.png" alt="">
+    <section class="produtos">
+        <div class="frete2">
+            <div class="informacao-frete"><p id="texto-frete">Faltam R$ 249,00 para ganhar frete grátis.</p><span>R$ 249</span></div>
+            <div class="barra-frete"><div class="progresso"></div></div>
+        </div>
+        <div class="lista-carrinho" id="itens-carrinho" aria-live="polite"></div>
+        <div class="estado-vazio" id="estado-vazio" hidden>
+            <img src="imagens/Icone carrinho.png" alt="">
             <h3>Sua seleção</h3>
             <h1>Seu carrinho está vazio</h1>
-            <h5>Explore nossa coleção e escolha chocolates feitos para transformar momentos em memórias.</p>
-            <button>Descobrir coleção</button>
-        </section>
-        <aside class="resumo">
-            <span class="titulo-resumo">RESUMO DO PEDIDO</span>
-            <h2>Sua compra</h2>
-            <div class="valores">
-                <div class="linha">
-                    <p>Subtotal</p>
-                    <strong>R$ 00,00</strong>
-                </div>
-                <div class="linha">
-                    <p>Frete</p>
-                    <strong>A calcular</strong>
-                </div>
-            </div>
-            <div class="total">
-                <p>TOTAL</p>
-                <strong>R$ 00,00</strong>
-            </div>
-            <button class="finalizar">
-                <span>Pagar e finalizar</span>
-                <span>→</span>
-            </button>
-            <hr>
-            <div class="entrega">
-                <label>Calcular entrega</label>
-                <div class="campo">
-                    <input type="text" placeholder="Digite seu CEP">
-                    <button>CALCULAR</button>
-                </div>
-            </div>
-            <div class="cupom">
-                <label>CUPOM DE DESCONTO</label>
-                <div class="campo">
-                    <input type="text" placeholder="Código do cupom">
-                    <button>APLICAR</button>
-                </div>
-            </div>
-            <hr>
-        </aside>
-    </main>
-
-    <footer class="rodape">
-        <div class="conteudo-rodape">
-            <div class="marca-rodape">
-                <h1>Cacau Royale</h1>
-                <h3>UM MIMO EM CADA CHOCOLATE</h3>
-                <p>
-                Chocolate autorais feitos para transformar momentos em memórias.
-                </p>
-            </div>
-            <div class="links-rodape">
-                <h3>DESCOBRA</h3>
-                <a href="#">Início</a>
-                <a href="#">Sobre nós</a>
-                <a href="#">Festividades</a>
-                <a href="#">Compras</a>
-            </div>
-            <div class="atendimento-rodape">
-                <h3>ATENDIMENTOS</h3>
-                <p>Seg - Sex, 9h às 18h</p>
-                <p>(16) 992506-1908</p>
-                <a href="#">Fale com a gente</a>
-                <a href="#">Encontre uma loja</a>
-            </div>
+            <p>Explore nossa coleção e escolha chocolates feitos para transformar momentos em memórias.</p>
+            <a href="compras.php">Descobrir coleção</a>
         </div>
-        <div class="final-rodape">
-            <p>© 2025 CACAU ROYALE</p>
-            <div class="politicas-rodape">
-                <a href="#">PRIVACIDADE</a>
-                <span>-</span>
-                <a href="#">TERMOS</a>
-                <span>-</span>
-                <a href="#">COOKIES</a>
-            </div>
+    </section>
+    <aside class="resumo">
+        <span class="titulo-resumo">RESUMO DO PEDIDO</span>
+        <h2>Sua compra</h2>
+        <div class="valores">
+            <div class="linha"><p>Subtotal</p><strong id="subtotal-carrinho">R$ 0,00</strong></div>
+            <div class="linha"><p>Frete</p><strong id="frete-carrinho">A calcular</strong></div>
+            <div class="linha" id="linha-desconto" hidden><p>Desconto</p><strong id="desconto-carrinho">R$ 0,00</strong></div>
         </div>
-    </footer>
+        <div class="total"><p>TOTAL</p><strong id="total-carrinho">R$ 0,00</strong></div>
+        <button class="finalizar" id="finalizar-compra" type="button" disabled><span>Pagar e finalizar</span><span>→</span></button>
+        <hr>
+        <div class="recebimento">
+            <label for="tipo-recebimento">FORMA DE RECEBIMENTO</label>
+            <select id="tipo-recebimento">
+                <option value="entrega">Entrega</option>
+                <option value="retirada">Retirada na loja</option>
+            </select>
+        </div>
+        <div class="entrega" id="campos-entrega">
+            <label for="cep-entrega">CEP para entrega</label>
+            <div class="campo"><input id="cep-entrega" type="text" inputmode="numeric" maxlength="9" autocomplete="postal-code" pattern="[0-9]{5}-?[0-9]{3}" title="Digite um CEP válido com 8 números" required placeholder="Digite seu CEP"><button id="calcular-frete" type="button">CALCULAR</button></div>
+        </div>
+        <p class="mensagem-campo" id="mensagem-frete" hidden></p>
+        <div class="pagamento-momento">
+            <label for="momento-pagamento">QUANDO DESEJA PAGAR?</label>
+            <select id="momento-pagamento" required>
+                <option value="" selected disabled>Selecione quando pagar</option>
+                <option value="na_entrega">Pagar na entrega</option>
+                <option value="na_retirada">Pagar na retirada</option>
+            </select>
+        </div>
+        <div class="pagamento">
+            <label for="forma-pagamento">FORMA DE PAGAMENTO</label>
+            <select id="forma-pagamento"><option value="Pix">Pix</option><option value="Cartão">Cartão</option></select>
+        </div>
+        <div class="cupom">
+            <label for="codigo-cupom">CUPOM DE DESCONTO</label>
+            <div class="campo"><input id="codigo-cupom" type="text" placeholder="Código do cupom" autocomplete="off"><button id="aplicar-cupom" type="button">APLICAR</button></div>
+        </div>
+        <p class="mensagem-campo" id="mensagem-cupom" hidden></p>
+        <p class="mensagem-carrinho" id="mensagem-carrinho" role="status" hidden></p>
+    </aside>
+</main>
+<footer class="rodape">
+    <div class="conteudo-rodape">
+        <div class="marca-rodape"><h1>Cacau Royale</h1><h3>UM MIMO EM CADA CHOCOLATE</h3><p>Chocolates autorais feitos para transformar momentos em memórias.</p></div>
+        <div class="links-rodape"><h3>DESCUBRA</h3><a href="inicio.php">Início</a><a href="sobrenos.php">Sobre nós</a><a href="telafestividades.php">Festividades</a><a href="compras.php">Compras</a></div>
+        <div class="atendimento-rodape"><h3>ATENDIMENTO</h3><p>Seg - Sex, 9h às 18h</p><p>(16) 992506-1908</p><a href="#">Fale com a gente</a><a href="#">Encontre uma loja</a></div>
+    </div>
+    <div class="final-rodape"><p>© 2025 CACAU ROYALE</p><div class="politicas-rodape"><a href="#">PRIVACIDADE</a><span>-</span><a href="#">TERMOS</a><span>-</span><a href="#">COOKIES</a></div></div>
+</footer>
+<script src="js/carrinho.js" defer></script>
 </body>
 </html>

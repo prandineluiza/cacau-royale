@@ -1,3 +1,15 @@
+<?php
+require_once __DIR__ . '/data/admin-auth.php';
+require_once __DIR__ . '/data/conexao.php';
+require_once __DIR__ . '/data/imagens-produtos.php';
+
+$nomeAdmin = htmlspecialchars($_SESSION['nome'] ?? 'Administrador', ENT_QUOTES, 'UTF-8');
+$estatisticas = $conn->query("SELECT COUNT(*) AS total, COALESCE(SUM(ativo = 1), 0) AS ativos FROM produtos")->fetch_assoc();
+$estoqueResumo = $conn->query('SELECT COALESCE(SUM(e.quantidade), 0) AS unidades, COALESCE(SUM(p.preco * e.quantidade), 0) AS valor FROM estoque e JOIN produtos p ON p.id_produto = e.id_produto')->fetch_assoc();
+$baixoResumo = $conn->query('SELECT COUNT(*) AS total FROM estoque WHERE quantidade <= quantidade_minima')->fetch_assoc();
+$produtosBaixos = $conn->query('SELECT p.nome_produto, p.imagem, e.quantidade, e.quantidade_minima FROM estoque e JOIN produtos p ON p.id_produto = e.id_produto WHERE e.quantidade <= e.quantidade_minima ORDER BY e.quantidade ASC LIMIT 3')->fetch_all(MYSQLI_ASSOC);
+$produtosValidade = $conn->query('SELECT p.nome_produto, p.imagem, p.data_validade FROM produtos p WHERE p.data_validade BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 120 DAY) ORDER BY p.data_validade ASC LIMIT 3')->fetch_all(MYSQLI_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -11,41 +23,42 @@
         rel="stylesheet">
         <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/geral.css">
-    <link rel="stylesheet" href="css/header-adm.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/padrao.css">
     <title>Tela de Administração</title>
 </head>
 
 <body>
 
-    <?php include "./view/header-adm.php"?>
+    <?php include "./view/header.php"?>
 
     <div class="bem-vindo">
-        <h1>Bom dia, Alice.</h1>
+        <h1>Bom dia, <?= $nomeAdmin ?>.</h1>
         <p>Aqui está o resumo da sua operação hoje.</p>
     </div>
 
     <div class="cards">
         <div class="card">
             <h1 class="fonte-manrope">PRODUTOS ATIVOS</h1>
-            <h2 class="fonte-comorant">12</h2>
-            <h1 class="fonte-manrope">De 15 cadastrados</h1>
+            <h2 class="fonte-comorant"><?= (int) $estatisticas['ativos'] ?></h2>
+            <h1 class="fonte-manrope">De <?= (int) $estatisticas['total'] ?> cadastrados</h1>
         </div>
 
         <div class="card">
             <h1 class="fonte-manrope">UNIDADES EM ESTOQUE</h1>
-            <h2 class="fonte-comorant">92</h2>
+            <h2 class="fonte-comorant"><?= (int) $estoqueResumo['unidades'] ?></h2>
             <h1 class="fonte-manrope">Em todos os produtos</h1>
         </div>
 
         <div class="card">
             <h1 class="fonte-manrope">ESTOQUE BAIXO</h1>
-            <h2 class="fonte-comorant">3</h2>
+            <h2 class="fonte-comorant"><?= (int) $baixoResumo['total'] ?></h2>
             <h1 class="fonte-manrope">Precisam de atenção</h1>
         </div>
 
         <div class="card">
             <h1 class="fonte-manrope">VALOR EM ESTOQUE</h1>
-            <h2 class="fonte-comorant">R$ 10,6 Mil</h2>
+            <h2 class="fonte-comorant">R$ <?= number_format((float) $estoqueResumo['valor'], 2, ',', '.') ?></h2>
             <h1 class="fonte-manrope">Preço de venda estimado</h1>
         </div>
     </div>
@@ -59,27 +72,16 @@
                 </div>
                 <a href="estoque.php">Ver Estoque</a>
             </div>
+            <?php foreach ($produtosBaixos as $produto): ?>
             <div class="produto1">
                 <div class="produ">
-                    <img src="imagens/choco-1.png" alt="">
-                    <h1>Macarrons - Tradicionais</h1>
+                    <img src="<?= htmlspecialchars(imagemProdutoCacau($produto), ENT_QUOTES, 'UTF-8') ?>" alt="">
+                    <h1><?= htmlspecialchars($produto['nome_produto'], ENT_QUOTES, 'UTF-8') ?></h1>
                 </div>
-                <h2>4 unidades / Mínimo 8</h2>
+                <h2><?= (int) $produto['quantidade'] ?> unidades / Mínimo <?= (int) $produto['quantidade_minima'] ?></h2>
             </div>
-            <div class="produto2">
-                <div class="produ">
-                    <img src="imagens/choco-2.png" alt="">
-                    <h1>Caixa Chocolate - Presente</h1>
-                </div>
-                <h2>6 unidades / Mínimo 10</h2>
-            </div>
-            <div class="produto3">
-                <div class="produ">
-                    <img src="imagens/choco-3.png" alt="">
-                    <h1>Tablete - Floresta Negra</h1>
-                </div>
-                <h2>8 unidades / Mínimo 12</h2>
-            </div>
+            <?php endforeach; ?>
+            <?php if (!$produtosBaixos): ?><p>Não há produtos abaixo do estoque mínimo.</p><?php endif; ?>
         </div>
 
         <div class="alerta-vali">
@@ -90,21 +92,14 @@
                 </div>
                 <a href="validades.php">Ver Validades</a>
             </div>
+            <?php foreach ($produtosValidade as $produto): ?>
             <div class="produto1">
-                <img src="imagens/choco-6.png" alt="">
-                <h1>Coleção Amore</h1>
-                <h2>Validade: 10/12/2026</h2>
+                <img src="<?= htmlspecialchars(imagemProdutoCacau($produto), ENT_QUOTES, 'UTF-8') ?>" alt="">
+                <h1><?= htmlspecialchars($produto['nome_produto'], ENT_QUOTES, 'UTF-8') ?></h1>
+                <h2>Validade: <?= date('d/m/Y', strtotime($produto['data_validade'])) ?></h2>
             </div>
-            <div class="produto2">
-                <img src="imagens/choco-5.png" alt="">
-                <h1>Amor em Camadas</h1>
-                <h2>Validade: 12/12/2026</h2>
-            </div>
-            <div class="produto3">
-                <img src="imagens/choco-7.png" alt="">
-                <h1>Sweet Royale</h1>
-                <h2>Validade: 15/12/2026</h2>
-            </div>
+            <?php endforeach; ?>
+            <?php if (!$produtosValidade): ?><p>Não há produtos próximos do vencimento.</p><?php endif; ?>
         </div>
     </div>
 

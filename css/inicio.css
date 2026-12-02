@@ -84,10 +84,17 @@ p #321810
 
 .fonte-comorant {
     font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    
 }
 
 .fonte-nunito {
-    font-family: "Nunito", sans-serif;
+    color: #b96a35;
+    font-size: 15px;
+    font-weight: normal;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
 }
 
 
@@ -125,8 +132,9 @@ p #321810
     }
 
     p {
-        color: #321810;
-        font-size: 20px;
+            font-size: 17px;
+            color: #7c7268;
+
     }
 }
 
@@ -168,11 +176,14 @@ p #321810
     padding: 12px;
     color: #A66B38;
     font-size: 20px;
+    font-family: "times new roman", serif;
 }
 
 .favoritos {
     display: flex;
     flex-direction: column;
+    font-family: "cormorant garamond", serif;
+    
 }
 
 .fav {
@@ -183,14 +194,19 @@ p #321810
 
     h1 {
         color: #2E1A14;
-        font-size: 35px;
+        font-size: 40px;
         margin-left: 10px;
+        font-weight: 400;
     }
 
     a {
         color: #A66B38;
         font-size: 16px;
         padding-right: 50px;
+    }
+    img{
+        width: 10px;
+        height: 10px;
     }
 }
 
@@ -241,15 +257,16 @@ p #321810
 
     h3 {
         color: #705C52;
-        font-size: 15px;
+        font-size: 20px;
     }
 
     h2 {
         color: #2E1A14;
         font-size: 22px;
-        font-weight: normal;
+        font-weight: 600;
     }
 }
+
 
 .banner {
     background-image: url("/imagens/banner-natal.png");
@@ -265,14 +282,14 @@ p #321810
     gap: 20px;
 
     h1 {
-        font-size: 50px;
+        font-size: 40px;
         margin-bottom: 20px;
         max-width: 550px;
         font-weight: bold;
     }
 
     p {
-        font-size: 22px;
+        font-size: 20px;
         max-width: 500px;
         margin-bottom: 20px;
         font-weight: lighter;
@@ -307,7 +324,8 @@ p #321810
         justify-content: center;
         align-items: center;
         color: #2E1A14;
-        font-size: 40px;
+        font-size: 35px;
         padding: 160px;
     }
 }
+

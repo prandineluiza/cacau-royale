@@ -187,3 +187,389 @@ input::placeholder {
         color: #fff;
     }
 }
+
+.cadastro-prod textarea,
+.editar-prod textarea {
+    width: min(1200px, 100%);
+    min-height: 90px;
+    padding: 10px;
+    border: 1px solid #00000080;
+    font: inherit;
+}
+
+.cadastro-prod {
+    width: min(calc(100% - 40px), 1200px);
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.cadastro-prod input:not([type="checkbox"]) {
+    width: 100%;
+}
+
+.cadastro-prod .valores-prod {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+}
+
+.cadastro-prod .valores-prod > div,
+.cadastro-prod .valores-prod > div input,
+.cadastro-prod .prod-ativo {
+    width: 100%;
+}
+
+.cadastro-prod textarea {
+    width: 100%;
+}
+
+.mensagem-form {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 14px 18px;
+    background: #f7e5e3;
+    color: #8d3030;
+}
+
+@media (max-width: 900px) {
+    .head {
+        justify-content: space-between;
+        gap: 18px;
+    }
+
+    .cadastro-prod,
+    .editar-prod {
+        width: 100%;
+        margin: 0;
+        padding: 24px;
+    }
+
+    .cadastro-prod input:not([type="checkbox"]),
+    .editar-prod input:not([type="checkbox"]) {
+        width: 100%;
+    }
+
+    .valores-prod {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .valores-prod > div {
+        flex: 1 1 260px;
+    }
+
+    .valores-prod > div input {
+        width: 100%;
+    }
+
+    .prod-ativo {
+        width: 100%;
+    }
+}
+
+/* Alinhamento visual da tela de cadastro com a tela de edição. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    background: #fff8ef;
+    color: #26110c;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.head {
+    width: 100%;
+    min-height: 92px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #d8d1ca;
+    border-bottom-color: #c9c2bb;
+    background: #fff8ef;
+}
+
+.head .esc-novo {
+    gap: 6px;
+}
+
+.head .esc-novo p {
+    color: #b99053;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.head .esc-novo h1 {
+    color: #26110c;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.head > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.head img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.cadastro-prod {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    gap: 14px;
+    margin: 0 auto;
+    padding: 18px 24px 0;
+    border: 0;
+    background: #fff8ef;
+}
+
+.cadastro-prod .inf-prod,
+.cadastro-prod .img-prod {
+    width: min(100%, 1280px);
+    margin: 0;
+    gap: 0;
+}
+
+.cadastro-prod .inf-prod h2,
+.cadastro-prod .img-prod h2,
+.cadastro-prod .valores-prod h2 {
+    color: #17120f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cadastro-prod .inf-prod input + h2 {
+    margin-top: 20px;
+}
+
+.cadastro-prod input:not([type="checkbox"]) {
+    width: 100%;
+    max-width: 1280px;
+    height: 36px;
+    margin-top: 6px;
+    padding: 4px 9px;
+    border: 1px solid #c9c2bb;
+    border-radius: 0;
+    background: #fff;
+    color: #382018;
+    font-size: 13px;
+}
+
+.cadastro-prod input::placeholder {
+    padding-left: 0;
+    font-size: 13px;
+}
+
+.cadastro-prod .valores-prod {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: min(100%, 1280px);
+    margin-top: 19px;
+}
+
+.cadastro-prod .valores-prod > div {
+    min-width: 0;
+    gap: 0;
+}
+
+.cadastro-prod .valores-prod + .valores-prod {
+    margin-top: 18px;
+}
+
+.cadastro-prod .img-prod {
+    margin-top: 20px;
+}
+
+.cadastro-prod .prod-ativo {
+    min-height: 58px;
+    align-items: center;
+    width: min(100%, 1280px);
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid #c9c2bb;
+    background: #fff;
+}
+
+.cadastro-prod .pd-ativo h2 {
+    padding: 0;
+    color: #17120f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cadastro-prod .pd-ativo p {
+    margin: 2px 0 0;
+    color: #83776e;
+    font-size: 13px;
+}
+
+.cadastro-prod .switch {
+    display: flex;
+    width: auto;
+    align-items: center;
+}
+
+.cadastro-prod .switch input.check {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    margin: 0;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: #aaa19a;
+    cursor: pointer;
+}
+
+.cadastro-prod .switch input.check::before {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+    transition: transform 160ms ease;
+}
+
+.cadastro-prod .switch input.check:checked {
+    background: #2e1a14;
+}
+
+.cadastro-prod .switch input.check:checked::before {
+    transform: translateX(16px);
+}
+
+.cadastro-prod .botoes {
+    gap: 18px;
+    margin: 18px 0 0;
+}
+
+.cadastro-prod .botoes .cancel,
+.cadastro-prod .botoes .cadastrado {
+    width: 140px;
+    height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.cadastro-prod .botoes .cancel {
+    background: #705c52;
+}
+
+.cadastro-prod .botoes .cadastrado {
+    background: #2e1a14;
+}
+
+.mensagem-form {
+    width: min(91%, 900px);
+    margin: 0 auto 12px;
+}
+
+@media (max-width: 900px) {
+    .head {
+        justify-content: space-between;
+        gap: 18px;
+    }
+
+    .cadastro-prod {
+        width: 100%;
+        margin: 0;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 560px) {
+    .head {
+        width: 100%;
+        padding: 20px 24px;
+    }
+
+    .cadastro-prod {
+        padding: 18px 16px 0;
+    }
+
+    .cadastro-prod .valores-prod {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .cadastro-prod .prod-ativo {
+        gap: 8px;
+    }
+
+    .cadastro-prod .botoes {
+        margin-top: 18px;
+    }
+}
+
+/* Faixa superior no formato da tela de edição. */
+.head {
+    width: 100%;
+    min-height: 117px;
+    margin: 0;
+    padding: 20px 40px;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #d8d1ca;
+    background: #fff8ef;
+}
+
+.head .esc-novo {
+    gap: 6px;
+}
+
+.head .esc-novo p {
+    margin: 0;
+    color: #b99053;
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+.head .esc-novo h1 {
+    margin: 0;
+    color: #26110c;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.head img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+@media (max-width: 560px) {
+    .head {
+        min-height: 100px;
+        padding: 18px 24px;
+    }
+
+    .head .esc-novo h1 {
+        font-size: 28px;
+    }
+}
+
+/* Mantém apenas a linha inferior do cabeçalho. */
+.head {
+    border: 0;
+    border-bottom: 1px solid #c9c2bb;
+}

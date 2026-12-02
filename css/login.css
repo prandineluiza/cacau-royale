@@ -185,3 +185,259 @@ body{
         text-decoration: underline;
     }
 }
+/* Layout alinhado ao padrão da tela de cadastro. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #fff8ef;
+    color: #26110c;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.inicio {
+    width: 100%;
+    padding-bottom: 4px;
+}
+
+.topo {
+    width: min(calc(100% - 48px), 1280px);
+    margin: 0 auto;
+    padding-top: 32px;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topo h3 {
+    color: #a66b38;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.topo a {
+    color: #26110c;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.topo a:hover {
+    color: #9b7b60;
+}
+
+.inicio h2,
+.inicio p {
+    width: min(calc(100% - 48px), 1000px);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.inicio h2 {
+    margin-top: 28px;
+    color: #26110c;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.inicio p {
+    margin-top: 8px;
+    color: #83776e;
+    font-size: 15px;
+}
+
+.meio {
+    width: min(calc(100% - 48px), 1000px);
+    margin: 36px auto 0;
+}
+
+.meio hr {
+    width: 100%;
+    margin: 0;
+    height: 1px;
+    background: #d8c8ba;
+}
+
+.opcoes {
+    justify-content: center;
+    gap: clamp(24px, 12vw, 160px);
+    margin-bottom: 12px;
+}
+
+.opcoes h2 {
+    color: #9b7b60;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.opcoes a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.opcoes a:hover h2 {
+    color: #705c52;
+}
+
+.formulario {
+    width: min(calc(100% - 48px), 1000px);
+    margin: 20px auto 0;
+    gap: 20px;
+}
+
+.formulario .campo label {
+    color: #26110c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.formulario .campo input {
+    width: 100%;
+    height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #c9c2bb;
+    border-radius: 0;
+    background: #fff;
+    color: #382018;
+    font: inherit;
+    font-size: 13px;
+}
+
+.formulario .campo input:focus {
+    border-color: #9b7b60;
+    outline: 2px solid #9b7b6033;
+}
+
+.lembrar {
+    min-height: 24px;
+}
+
+.lembrar label {
+    font-size: 13px;
+}
+
+.lembrar h3 {
+    color: #9b7b60;
+    font-size: 12px;
+}
+
+.formulario .final {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.formulario .final button {
+    width: 100%;
+    height: 44px;
+    margin-top: 0;
+    border: 0;
+    background: #2e1a14;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: .3px;
+}
+
+.demonstracao {
+    width: min(calc(100% - 48px), 1000px);
+    margin: 24px auto 0;
+    padding: 18px 20px;
+    border: 1px solid #d8c8ba;
+    border-radius: 3px;
+    background: #f1e7d8;
+}
+
+.demonstracao h3 {
+    margin: 0 0 8px;
+    color: #9b7b60;
+    font-size: 14px;
+}
+
+.demonstracao p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.complemento {
+    padding: 20px 24px 32px;
+}
+
+.complemento h2 {
+    color: #83776e;
+    font-size: 14px;
+}
+
+.complemento span {
+    color: #26110c;
+}
+
+@media (max-width: 560px) {
+    .topo,
+    .inicio h2,
+    .inicio p,
+    .meio,
+    .formulario,
+    .demonstracao {
+        width: calc(100% - 40px);
+    }
+
+    .topo {
+        padding-top: 24px;
+    }
+
+    .inicio h2 {
+        margin-top: 24px;
+        font-size: 25px;
+    }
+
+    .meio {
+        margin-top: 28px;
+    }
+
+    .opcoes {
+        gap: 20px;
+    }
+
+    .opcoes h2 {
+        font-size: 13px;
+    }
+
+    .formulario {
+        gap: 18px;
+    }
+
+    .demonstracao {
+        padding: 16px;
+    }
+}
+
+/* Sublinha apenas o tipo de conta atualmente selecionado. */
+.opcoes {
+    align-items: center;
+}
+
+.opcoes > h2 {
+    position: relative;
+}
+
+.opcoes > h2::after {
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    height: 2px;
+    background: #705c52;
+    content: "";
+}
+
+.opcoes a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.opcoes a h2 {
+    text-decoration: none;
+}

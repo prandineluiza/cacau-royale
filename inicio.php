@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/inicio.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/padrao.css">
     <title>Home</title>
 </head>
 
@@ -40,32 +41,32 @@
     <div class="favoritos">
         <div class="fav">
             <h1>Favoritos dos Royales</h1>
-            <a href="#">Ver todos os chocolates <img src="imgs/Arrow 3.png" alt="Seta"></a>
+            <a href="#">Ver todos os chocolates <img src="imagens/Arrow 3.png" alt="Seta"></a>
         </div>
 
         <div class="itens-favs">
             <div class="item-1">
-                <img src="imagens/choco-1.png" alt="">
+                <img src="imagens/macarrons img.png" alt="">
                 <h3>Artesanais</h3>
                 <h2>Macarrons - Tradicionais</h2>
                 <h3>R$ 29,99</h3>
-                <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0001" data-name="Macarrons - Tradicionais" data-price="29.99" data-image="imagens/macarrons img.png">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
             </div>
 
             <div class="item-2">
-                <img src="imagens/choco-2.png" alt="">
+                <img src="imagens/chocolate.png" alt="">
                 <h3>Bombons</h3>
                 <h2>Caixa Chocolate - Presente</h2>
                 <h3>R$ 49,99</h3>
-                <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0002" data-name="Caixa Chocolate - Presente" data-price="49.99" data-image="imagens/chocolate.png">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
             </div>
 
             <div class="item-3">
-                <img src="imagens/choco-3.png" alt="">
+                <img src="imagens/tablete img.png" alt="">
                 <h3>Tabletes</h3>
                 <h2>Tablete - Floresta Negra</h2>
                 <h3>R$ 39,99</h3>
-                <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0003" data-name="Tablete - Floresta Negra" data-price="39.99" data-image="imagens/tablete img.png">Adicionar ao carrinho <img src="imagens/carrinho.png" alt=""></button>
             </div>
         </div>
     </div>
@@ -84,6 +85,7 @@
     </div>
 
     <?php include "./view/footer.php"?>
+<script src="js/carrinho.js" defer></script>
 </body>
 
 </html>

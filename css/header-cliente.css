@@ -7,6 +7,16 @@ body{
     background-color: #FFF8EF;
 }
 
+.frete{
+    background-color: #26110C;
+    color: #B99053;
+    font-size: 13px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-weight: 500;
+    padding: 10px;
+}
+
 
 header{
     display: flex;

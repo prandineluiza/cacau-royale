@@ -1,3 +1,39 @@
+<?php
+require_once __DIR__ . '/data/admin-auth.php';
+require_once __DIR__ . '/data/conexao.php';
+require_once __DIR__ . '/data/imagens-produtos.php';
+
+$mensagem = $_SESSION['produto_flash'] ?? (isset($_GET['salvo']) ? 'Produto salvo com sucesso.' : '');
+unset($_SESSION['produto_flash']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'excluir') {
+    $idExcluir = filter_input(INPUT_POST, 'id_produto', FILTER_VALIDATE_INT);
+    if ($idExcluir) {
+        try {
+            $conn->begin_transaction();
+            $stmt = $conn->prepare('DELETE FROM estoque WHERE id_produto = ?');
+            $stmt->bind_param('i', $idExcluir);
+            $stmt->execute();
+            $stmt->close();
+            $stmt = $conn->prepare('DELETE FROM produtos WHERE id_produto = ?');
+            $stmt->bind_param('i', $idExcluir);
+            $stmt->execute();
+            $removido = $stmt->affected_rows > 0;
+            $stmt->close();
+            $conn->commit();
+            $_SESSION['produto_flash'] = $removido ? 'Produto excluído.' : 'Produto não encontrado.';
+            header('Location: produtos.php');
+            exit;
+        } catch (Throwable $falha) {
+            $conn->rollback();
+            error_log('Falha ao excluir produto: ' . $falha->getMessage());
+            $mensagem = 'Não foi possível excluir o produto.';
+        }
+    }
+}
+
+$produtos = $conn->query('SELECT p.id_produto, p.codigo, p.nome_produto, p.preco, p.imagem, p.ativo, COALESCE(e.quantidade, 0) AS quantidade FROM produtos p LEFT JOIN estoque e ON e.id_produto = p.id_produto ORDER BY p.nome_produto')->fetch_all(MYSQLI_ASSOC);
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -11,13 +47,14 @@
         rel="stylesheet">
         <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/produtos.css">
-    <link rel="stylesheet" href="css/header-adm.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/padrao.css">
     <title>Produtos</title>
 </head>
 
 <body>
 
-    <?php include "./view/header-adm.php"?>
+    <?php include "./view/header.php"?>
 
 
     <div class="produtos-gerais">
@@ -25,6 +62,10 @@
             <h1>Produtos</h1>
             <p>Cadastre e gerencie o catálogo da loja</p>
         </div >
+
+    <?php if ($mensagem !== ''): ?>
+        <p class="mensagem-admin" role="status"><?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
         <a href="cadastro-produto.php">+ CADASTRAR PRODUTO</a>
     </div>
 
@@ -43,251 +84,36 @@
             
         </div>
         <div class="produtos">
+           <?php if (!$produtos): ?>
+                <p class="vazio-admin">Nenhum produto cadastrado.</p>
+           <?php endif; ?>
+           <?php foreach ($produtos as $produto): ?>
             <div class="prod">
                 <div class="nome-prod">
-                    <img src="imagens/choco-1.png" alt="">
+                    <img src="<?= htmlspecialchars(imagemProdutoCacau($produto), ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($produto['nome_produto'], ENT_QUOTES, 'UTF-8') ?>">
                     <div class="cod-nome">
-                        <h2>Macarrons</h2>
-                        <p>CR-0001</p>
+                        <h2><?= htmlspecialchars($produto['nome_produto'], ENT_QUOTES, 'UTF-8') ?></h2>
+                        <p><?= htmlspecialchars($produto['codigo'], ENT_QUOTES, 'UTF-8') ?></p>
                     </div>
                 </div>
     
                 <div class="descricao">
-                    <h2>R$29,99</h2>
-                    <h2>25 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
+                    <h2>R$ <?= number_format((float) $produto['preco'], 2, ',', '.') ?></h2>
+                    <h2><?= (int) $produto['quantidade'] ?> uni.</h2>
+                    <h2 class="<?= $produto['ativo'] ? 'pd-atv' : 'pd-inativo' ?>"><?= $produto['ativo'] ? 'Ativo' : 'Inativo' ?></h2>
                 </div>
                 <div class="alteracao">
-                    <a href="editar-produto.php"><img src="imagens/lapis.png" alt=""></a>
-                    <img src="imagens/bt-excluir.png" alt="">
+                    <a href="editar-produto.php?id=<?= (int) $produto['id_produto'] ?>" aria-label="Editar <?= htmlspecialchars($produto['nome_produto'], ENT_QUOTES, 'UTF-8') ?>"><img src="imagens/lapis.png" alt="Editar"></a>
+                    <form method="post" onsubmit="return confirm('Deseja excluir este produto?')">
+                        <input type="hidden" name="acao" value="excluir">
+                        <input type="hidden" name="id_produto" value="<?= (int) $produto['id_produto'] ?>">
+                        <button type="submit" aria-label="Excluir <?= htmlspecialchars($produto['nome_produto'], ENT_QUOTES, 'UTF-8') ?>"><img src="imagens/bt-excluir.png" alt="Excluir"></button>
+                    </form>
                 </div>
             </div>
-            
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-2.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Caixa - Chocolate</h2>
-                        <p>CR-0002</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$49,99</h2>
-                    <h2>12 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
-
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-3.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Tablete - Flor. negra</h2>
-                        <p>CR-0003</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$39,99</h2>
-                    <h2>30 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
-
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-4.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Coleção Royale</h2>
-                        <p>CR-0004</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$249,99</h2>
-                    <h2>4 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
-
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-5.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Amor em camadas</h2>
-                        <p>CR-0005</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$169,99</h2>
-                    <h2>8 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-6.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Coleção Amore</h2>
-                        <p>CR-0006</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$199,90</h2>
-                    <h2>10 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-7.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Sweet Royale</h2>
-                        <p>CR-0007</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$249,99</h2>
-                    <h2>27 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-8.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Bella Dolce</h2>
-                        <p>CR-0008</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$249,99</h2>
-                    <h2>15 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-9.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Gold Collection</h2>
-                        <p>CR-0009</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$190,90</h2>
-                    <h2>8 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-10.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Bom bom Royale</h2>
-                        <p>CR-0010</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$119,99</h2>
-                    <h2>6 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-11.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Diversidade sabo.</h2>
-                        <p>CR-0011</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$65,99</h2>
-                    <h2>9 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
-            <div class="prod">
-                <div class="nome-prod">
-                    <img src="imagens/choco-12.png" alt="">
-                    <div class="cod-nome">
-                        <h2>Explosão Merengue</h2>
-                        <p>CR-0012</p>
-                    </div>
-                </div>
-    
-                <div class="descricao">
-                    <h2>R$79,99</h2>
-                    <h2>5 uni.</h2>
-                    <h2 class="pd-atv">Ativo</h2>
-                </div>
-                <div class="alteracao">
-                    <img src="imagens/lapis.png" alt="">
-                    <img src="imagens/bt-excluir.png" alt="">
-                </div>
-            </div>
- 
+            <?php endforeach; ?>
         </div>
     </div>
-
-    
-
 
 </body>
 

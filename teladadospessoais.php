@@ -1,4 +1,58 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
+if (empty($_SESSION['usuario_id']) || !in_array($_SESSION['tipo_usuario'] ?? '', ['usuario', 'administrador'], true)) {
+    header('Location: login.php');
+    exit;
+}
+
+require_once __DIR__ . '/data/conexao.php';
+
+$dadosUsuario = null;
+$erroDados = '';
+$stmt = $conn->prepare(
+    'SELECT nome, email, data_nascimento, telefone, data_cadastro
+     FROM usuarios
+     WHERE id_usuario = ? AND tipo_usuario = ?
+     LIMIT 1'
+);
+
+if (!$stmt) {
+    error_log('Falha ao preparar consulta dos dados pessoais: ' . $conn->error);
+    $erroDados = 'Não foi possível carregar seus dados no momento.';
+} else {
+    $usuarioId = (int) $_SESSION['usuario_id'];
+    $tipoUsuario = $_SESSION['tipo_usuario'];
+    $stmt->bind_param('is', $usuarioId, $tipoUsuario);
+
+    if (!$stmt->execute()) {
+        error_log('Falha ao carregar dados pessoais: ' . $stmt->error);
+        $erroDados = 'Não foi possível carregar seus dados no momento.';
+    } else {
+        $stmt->bind_result($nome, $email, $dataNascimento, $telefone, $dataCadastro);
+        if ($stmt->fetch()) {
+            $dadosUsuario = [
+                'nome' => $nome,
+                'email' => $email,
+                'data_nascimento' => $dataNascimento,
+                'telefone' => $telefone,
+                'data_cadastro' => $dataCadastro,
+            ];
+        } else {
+            $_SESSION = [];
+            session_destroy();
+            header('Location: login.php');
+            exit;
+        }
+    }
+
+    $stmt->close();
+}
+
+$escapar = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -12,68 +66,67 @@
         rel="stylesheet">
     <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/dadospessoais.css">
-    <link rel="stylesheet" href="css/header-cliente.css">
+    <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 <body>
-
-    <?php include "./view/header-cliente.php"?>
+    <?php include "./view/header.php"?>
 
     <div class="inicio">
         <h1>Dados pessoais</h1>
-        <div class="conta">
-            <h3>Marina Costa</h3>
-            <p>cliente@aurora.com</p>
-        </div>
+        <?php if ($dadosUsuario !== null): ?>
+            <div class="conta">
+                <h3><?= $escapar($dadosUsuario['nome']) ?></h3>
+                <p><?= $escapar($dadosUsuario['email']) ?></p>
+            </div>
+        <?php endif; ?>
     </div>
 
     <hr>
 
+    <?php if ($erroDados !== ''): ?>
+        <p class="erro-dados" role="alert"><?= $escapar($erroDados) ?></p>
+    <?php endif; ?>
+
+    <?php if ($dadosUsuario !== null): ?>
     <div class="infomacoes">
 
-        <div class="formulario">
+        <div class="formulario" aria-label="Dados da conta">
 
             <div class="campo">
-                <label>Nome Completo</label>
-                <input type="text" placeholder="Digite seu nome">
+                <label for="nome">Nome Completo</label>
+                <input id="nome" type="text" value="<?= $escapar($dadosUsuario['nome']) ?>" readonly>
             </div>
 
             <div class="campo">
-                <label>E-mail</label>
-                <input type="email" placeholder="Digite seu e-mail">
+                <label for="email">E-mail</label>
+                <input id="email" type="email" value="<?= $escapar($dadosUsuario['email']) ?>" readonly>
             </div>
 
             <div class="campo">
-                <label>Data de Nascimento</label>
-                <input type="date">
+                <label for="data-nascimento">Data de Nascimento</label>
+                <input id="data-nascimento" type="date" value="<?= $escapar($dadosUsuario['data_nascimento']) ?>" readonly>
             </div>
 
             <div class="campo">
-                <label>Telefone</label>
-                <input type="tel" placeholder="(XX)XXXXX-XXXX">
-            </div>
-
-            <div class="campo senha">
-                <label>Senha</label>
-                <div class="inputSenha">
-                    <input type="password" id="senha" placeholder="Digite sua senha">
-                    <button type="button" onclick="mostrarSenha('senha', this)">◉</button>
-                </div>
+                <label for="telefone">Telefone</label>
+                <input id="telefone" type="tel" value="<?= $escapar($dadosUsuario['telefone']) ?>" readonly>
             </div>
 
         </div>
 
         <div class="demonstracao">
-            <h2>Dados pessoais</h2>
-            <p>Rua das flores, 1928, ap. 42</p>
-            <p>Jardins - São Paulo, SP</p>
-            <p>01428-000</p>
-            <h3>EDITAR ENDEREÇO</h3>
+            <h2>Informações da conta</h2>
+            <p>Perfil: <?= $_SESSION['tipo_usuario'] === 'administrador' ? 'Administrador' : 'Cliente' ?></p>
+            <p>Conta criada em: <?= $escapar(date('d/m/Y', strtotime($dadosUsuario['data_cadastro']))) ?></p>
+            <p>A senha não é exibida por segurança.</p>
         </div>
 
     </div>
+    <?php endif; ?>
 
-    <?php include "./view/footer.php"?>
+    <?php if (($_SESSION['tipo_usuario'] ?? '') !== 'administrador') include "./view/footer.php" ?>
 
 </body>
 </html>

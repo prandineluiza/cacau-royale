@@ -1,3 +1,18 @@
+<?php
+require_once __DIR__ . '/data/conexao.php';
+require_once __DIR__ . '/data/imagens-produtos.php';
+
+$resultadoCatalogo = $conn->query(
+    'SELECT p.codigo, p.nome_produto, p.preco, p.imagem,
+            COALESCE(e.quantidade, 0) AS quantidade
+     FROM produtos p
+     LEFT JOIN estoque e ON e.id_produto = p.id_produto
+     WHERE p.ativo = 1
+     ORDER BY p.nome_produto'
+);
+$produtosLoja = $resultadoCatalogo->fetch_all(MYSQLI_ASSOC);
+$escapar = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -12,75 +27,57 @@
     <link rel="stylesheet" href="css/compras.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 <body>
     <?php include "./view/header.php"?>
 
 
-    <div class="caixa">
+    <div class="caixa compras-hero">
         <div class="caixas">
-            <img src="imagens/image 35.png" alt="">
-            <img src="imagens/image 36.png" alt="">
-            <img src="imagens/image 37.png" alt="">
+            <img src="imagens/image 35.png" alt="Caixa de bombons variados">
+            <img src="imagens/image 36.png" alt="Caixa de chocolates decorados">
+            <img src="imagens/image 37.png" alt="Morangos cobertos com chocolate">
+        </div>
+        <div class="texto1">
+            <h4>Celebre com Cacau Royale</h4>
+            <h1>Chocolates</h1>
         </div>
     </div>
-    <div class="texto1">
-        <h4>Celebre com Cacau Royale</h4>
-        <h1>Chocolates</h1>
-    </div>
-    <hr>
+    <hr class="separador-compras">
     <div class="botoes">
         <button class="botao" >Todos</button>
         <button class="botao">Bombons</button>
         <button class="botao">Presentes</button>
     </div>
     <div class="itens">
-        <div class="item-1">
-            <img class="doces" src="imagens/image 13 (2).png" alt="">
-            <h3>20 bombons sortidos </h3>
-            <h2> Coleção Royale</h2>
-            <h3>R$ 249,99</h3>
-            <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/image 64.png" alt=""></button>
-        </div>
-        <div class="item-2">
-            <img class="doces" src="imagens/image 17 (1).png" alt="">
-            <h3> Chocolate meio Amargo </h3>
-            <h2>Coleção Amore</h2>
-            <h3>R$ 199,99</h3>
-            <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/image 64.png" alt=""></button>
-        </div>
-        <div class="item-3">
-            <img class="doces" src="imagens/image 15.png" alt="">
-            <h3>Trufas Cremosas</h3>
-            <h2>Amor em Camadas</h2>
-            <h3>R$ 169,90</h3>
-            <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/image 64.png" alt=""></button>
-        </div>
-        <div class="item-3">
-            <img class="doces" src="imagens/image 20.png" alt="">
-            <h3>Morango com Chocolate</h3>
-            <h2>Bella Dolce</h2>
-            <h3>R$ 249,99</h3>
-            <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/image 64.png" alt=""></button>
-        </div>
-        <div class="item-3">
-            <img class="doces" src="imagens/image 24.png" alt="">
-            <h3>Amendoas</h3>
-            <h2>Gold Collection</h2>
-            <h3>R$ 199,99</h3>
-            <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/image 64.png" alt=""></button>
-        </div>
-        <div class="item-3">
-            <img class="doces" src="imagens/image 22.png" alt="">
-            <h3>Pistache com Cacau</h3>
-            <h2>Sweet Royale</h2>
-            <h3>R$ R$ 249,99</h3>
-            <button class="add-carrinho">Adicionar ao carrinho <img src="imagens/image 64.png" alt=""></button>
-        </div>
+        <?php foreach ($produtosLoja as $produto):
+            $imagemProduto = imagemProdutoCacau($produto);
+            $disponivel = (int) $produto['quantidade'] > 0;
+            $precoProduto = number_format((float) $produto['preco'], 2, '.', '');
+        ?>
+            <article class="item-1">
+                <img class="doces" src="<?= $escapar($imagemProduto) ?>" alt="<?= $escapar($produto['nome_produto']) ?>">
+                <h3><?= $escapar($produto['codigo']) ?></h3>
+                <h2><?= $escapar($produto['nome_produto']) ?></h2>
+                <h3>R$ <?= number_format((float) $produto['preco'], 2, ',', '.') ?></h3>
+                <?php if ($disponivel): ?>
+                    <button class="add-carrinho" data-cart-product data-code="<?= $escapar($produto['codigo']) ?>" data-name="<?= $escapar($produto['nome_produto']) ?>" data-price="<?= $escapar($precoProduto) ?>" data-image="<?= $escapar($imagemProduto) ?>">
+                        Adicionar ao carrinho <img src="imagens/image 64.png" alt="">
+                    </button>
+                <?php else: ?>
+                    <button class="add-carrinho" type="button" disabled>Estoque indisponível</button>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+        <?php if (!$produtosLoja): ?>
+            <p>Nenhum produto disponível no momento.</p>
+        <?php endif; ?>
     </div>
     
     <?php include "./view/footer.php"?>
     
+<script src="js/carrinho.js" defer></script>
 </body>
 
 </html>

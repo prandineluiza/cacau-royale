@@ -1,20 +1,19 @@
-
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-a{
+a {
     text-decoration: none;
 }
 
-body{
-     background-color: #FFF8EF;
+body {
+    background-color: #FFF8EF;
     font-family: "Inter", sans-serif;
 }
 
-.frete{
+.frete {
     background-color: #26110C;
     color: #B99053;
     font-size: 13px;
@@ -28,14 +27,13 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(32px, 7vw, 100px);
     padding: 48px clamp(20px, 5vw, 72px);
 }
 
 .comeco img {
     display: block;
     width: min(330px, 100%);
-   
+
 }
 
 .comeco p {
@@ -47,22 +45,22 @@ body{
     display: flex;
     gap: 10px;
     flex-direction: column;
-    p{
-    color: #7c7268;
-    font-family: 'times new roman', sans-serif;
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 0.3px;
-    line-height: 1.38;
-    max-width: 470px;
-    text-align: left;
+
+    p {
+        color: #7c7268;
+        font-size: 18px;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+        line-height: 1.38;
+        max-width: 470px;
+        text-align: left;
     }
 }
 
-.descricao h4 {
+.descricao h3 {
     color: #b96a35;
     font-size: 15px;
-    font-weight: normal;
+    font-weight: 700;
     font-style: italic;
     letter-spacing: 2px;
     margin-bottom: 28px;
@@ -72,7 +70,7 @@ body{
 .descricao h2 {
     font-family: "Cormorant Garamond", serif;
     font-size: 36px;
-    font-weight: normal;
+    font-weight: 600;
     color: #382018;
     line-height: 1.2;
     margin-bottom: 20px;
@@ -88,22 +86,48 @@ body{
 }
 
 .meio h3 {
-    color: #A66B38;
-    font-size: 22px;
+    color: #b96a35;
+    font-size: 15px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
 }
 
-.meio hr{
+.meio h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #382018;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.meio hr {
     width: 98%;
     margin: 20px auto;
     border: none;
     height: 0.5px;
-    background-color: #333;
+    background-color: #3333334d;
 }
 
 .fotos {
     display: flex;
     justify-content: center;
     gap: 65px;
+
+    p {
+        font-size: 15px;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
 }
 
 .produto {
@@ -151,7 +175,7 @@ body{
     display: flex;
     flex-direction: column;
     margin-top: 15px;
-    gap: 3px;
+    gap: 5px;
     text-align: left;
     padding: 30px;
     background-color: #EAE2D5;
@@ -159,13 +183,20 @@ body{
 }
 
 .final h3 {
-    color: #A66B38;
-    font-size: 25px;
-    margin-top: 10px;
+    color: #b96a35;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
 }
 
 .final h1 {
-    font-size: 45px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #382018;
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
 
 .fotografias {
@@ -178,12 +209,11 @@ body{
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 10px;
 }
 
 .produtos img {
-    margin-top: 15px;
-    width: 300px;
+    width: 350px;
     height: 350px;
     object-fit: cover;
     filter: brightness(50%);
@@ -194,12 +224,48 @@ body{
     filter: brightness(100%);
 }
 
-.produtos button {
-    width: 300px;
+.produtos h3 {
+    width: 350px;
     height: 25px;
     cursor: pointer;
     background-color: #EAE2D5;
     border: solid 0.5px rgba(11, 11, 11, 0.175);
+}
+
+.produtos h2 {
+    color: #2E1A14;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: left;
+    width: 100%;
+}
+
+.produtos h4 {
+    color: #2E1A14;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: "Inter", serif;
+}
+
+.produtos button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 67px;
+    color: #000;
+    background-color: #a66b3809;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #321810;
+    font-size: 15px;
+
+     img {
+        margin: 0;
+        width: 20px;
+        height: 20px;
+    }
 }
 
 .frase {
@@ -212,11 +278,12 @@ body{
     width: 100%;
 }
 
-.frase h2 {
+.frase h3 {
+    color: #fff;
     margin-top: 15px;
+    padding: 3px;
     display: flex;
-    font-size: 15px;
-    font-family: 'Bodoni Moda', serif;
+    font-size: 12px;
     background-color: rgba(237, 238, 239, 0.512);
     width: 180px;
     height: 50px;
@@ -224,9 +291,6 @@ body{
     align-items: center;
 }
 
-.produtos h4 {
-    font-family: 'Montserrat', sans-serif;
-}
 
 @media (max-width: 1200px) {
     .comeco {

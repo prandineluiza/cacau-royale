@@ -102,7 +102,7 @@ $classePerfil = $tipoUsuario === 'administrador'
                 </a>
             <?php endif; ?>
             <a href="carrinho-item.html" aria-label="Carrinho">
-                <img src="imagens/carrinho.png" alt="">
+                <img src="imagens/carrinho-header.png" alt="">
             </a>
         </div>
     <?php endif; ?>

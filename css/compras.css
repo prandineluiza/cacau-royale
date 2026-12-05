@@ -4,11 +4,6 @@
     box-sizing: border-box;
 }
 
-*{
-    margin: 0;
-    padding: 0;
-}
-
 .frete{
     background-color: #26110C;
     color: #B99053;
@@ -31,7 +26,7 @@ body {
 .caixas {
     display: flex;
     gap: 20px;
-    margin-left: 110px;
+    margin-left: 100px;
     margin-top: 80px;
 
     img {
@@ -99,7 +94,7 @@ body:has(.itens) .caixa.compras-hero > .caixas img {
     width: 0;
     min-width: 0;
     max-width: 180px;
-    height: 110px;
+    height: 250px;
     object-fit: cover;
 }
 
@@ -108,6 +103,7 @@ body:has(.itens) .caixa.compras-hero > .texto1 {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
+    align-items: center;
     gap: 44px;
     justify-self: end;
     width: 130px;
@@ -119,7 +115,7 @@ body:has(.itens) .caixa.compras-hero > .texto1 {
 body:has(.itens) .caixa.compras-hero > .texto1 h4 {
     margin: 0;
     color: #b96a35;
-    font-size: 8px;
+    font-size: 12px;
     font-style: italic;
     font-weight: normal;
     letter-spacing: 1px;

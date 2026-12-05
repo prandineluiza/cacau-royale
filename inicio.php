@@ -25,7 +25,7 @@
             <img src="imagens/Img.png" alt="">
         </div>
         <div class="text-principal">
-            <h3 class="fonte-nunito">Chocolate que vira memória</h3>
+            <h3 class="fonte-comorant">Chocolate que vira memória</h3>
             <h1 class="fonte-comorant">A felicidade pode estar em um simples pedaço dechocolate.</h1>
             <p>Receitas autorais, ingredientes de origem e uma tradição feita à mão. Para transformar pequenos momentos
                 em grandes lembranças.</p>
@@ -46,7 +46,7 @@
 
         <div class="itens-favs">
             <div class="item-1">
-                <img src="imagens/macarrons img.png" alt="">
+                <img src="imagens/choco-1.png" alt="">
                 <h3>Artesanais</h3>
                 <h2>Macarrons - Tradicionais</h2>
                 <h3>R$ 29,99</h3>
@@ -54,7 +54,7 @@
             </div>
 
             <div class="item-2">
-                <img src="imagens/chocolate.png" alt="">
+                <img src="imagens/choco-2.png" alt="">
                 <h3>Bombons</h3>
                 <h2>Caixa Chocolate - Presente</h2>
                 <h3>R$ 49,99</h3>
@@ -62,7 +62,7 @@
             </div>
 
             <div class="item-3">
-                <img src="imagens/tablete img.png" alt="">
+                <img src="imagens/choco-3.png" alt="">
                 <h3>Tabletes</h3>
                 <h2>Tablete - Floresta Negra</h2>
                 <h3>R$ 39,99</h3>

@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Festividades - Cacau Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
     <link rel="icon" type="image/png" href="imagens/favicon.png">
     <link rel="stylesheet" href="css/festividades.css">
     <link rel="stylesheet" href="css/header.css">
@@ -22,7 +27,7 @@
         </div>
 
         <div class="descricao">
-            <h4>Celebre com Cacau Royale</h4>
+            <h3>Celebre com Cacau Royale</h3>
 
             <h2>Todo momento merece um encanto</h2>
 
@@ -93,13 +98,13 @@
                 <img src="imagens/Imagem projeto Cacau Show 3.jpg" alt="">
 
                 <div class="frase">
-                    <h2>EDIÇÃO LIMITADA</h2>
+                    <h3>EDIÇÃO LIMITADA</h3>
                 </div>
 
                 <h2>Bom Bom Royale</h2>
                 <h4>R$ 119,99</h4>
 
-                <button class="add-carrinho" data-cart-product data-code="CR-0010" data-name="Bom Bom Royale" data-price="119.99" data-image="imagens/BomBom.png">Adicionar ao carrinho</button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0010" data-name="Bom Bom Royale" data-price="119.99" data-image="imagens/BomBom.png">Adicionar ao carrinho  <img src="imagens/carrinho.png" alt=""></button>
 
             </div>
 
@@ -110,7 +115,7 @@
                 <h2>Diversidade saborosa</h2>
                 <h4>R$ 65,99</h4>
 
-                <button class="add-carrinho" data-cart-product data-code="CR-0011" data-name="Diversidade sabo." data-price="65.99" data-image="imagens/diversidade img.png">Adicionar ao carrinho</button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0011" data-name="Diversidade sabo." data-price="65.99" data-image="imagens/diversidade img.png">Adicionar ao carrinho  <img src="imagens/carrinho.png" alt=""></button>
 
             </div>
 
@@ -121,7 +126,7 @@
                 <h2>Explosão merengue</h2>
                 <h4>R$ 80,00</h4>
 
-                <button class="add-carrinho" data-cart-product data-code="CR-0012" data-name="Explosão Merengue" data-price="80.00" data-image="imagens/explosao img.png">Adicionar ao carrinho</button>
+                <button class="add-carrinho" data-cart-product data-code="CR-0012" data-name="Explosão Merengue" data-price="80.00" data-image="imagens/explosao img.png">Adicionar ao carrinho  <img src="imagens/carrinho.png" alt=""></button>
 
             </div>
 

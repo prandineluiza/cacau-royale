@@ -16,10 +16,10 @@ marrom-claro #A66B38
 h1 #2E1A14
 p #321810 
 
-*/ 
+*/
 
 
-.frete{
+.frete {
     background-color: #26110C;
     color: #B99053;
     font-size: 13px;
@@ -29,7 +29,7 @@ p #321810
     padding: 10px;
 }
 
-.cabecalho{
+.cabecalho {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -37,12 +37,12 @@ p #321810
     padding: 10px 50px;
 }
 
-.cabecalho img{
+.cabecalho img {
     width: 200px;
     margin-top: 10px;
 }
 
-.cabecalho a{
+.cabecalho a {
     color: #26110C;
     font-weight: 500;
     letter-spacing: 2px;
@@ -50,23 +50,23 @@ p #321810
     text-decoration: none;
 }
 
-.cabecalho a:hover{
+.cabecalho a:hover {
     color: #B99053;
 }
 
-.icones{
+.icones {
     display: flex;
     align-items: center;
     gap: 20px;
 }
 
-.icones img{
+.icones img {
     width: 20px;
     height: 20px;
     cursor: pointer;
 }
 
-.menu{
+.menu {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -74,7 +74,7 @@ p #321810
     font-family: system-ui, sans-serif;
 }
 
-.menu a.ativo{
+.menu a.ativo {
     color: #c58b36;
 }
 
@@ -85,7 +85,7 @@ p #321810
 .fonte-comorant {
     font-family: "Cormorant Garamond", serif;
     font-weight: 600;
-    
+
 }
 
 .fonte-nunito {
@@ -122,8 +122,12 @@ p #321810
     margin-right: 100px;
 
     h3 {
-        color: #A66B38;
+        font-family: "Montserrat", Arial, sans-serif;
         font-size: 15px;
+        color: #b96a35;
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: 2px;
     }
 
     h1 {
@@ -132,8 +136,8 @@ p #321810
     }
 
     p {
-            font-size: 17px;
-            color: #7c7268;
+        font-size: 17px;
+        color: #7c7268;
 
     }
 }
@@ -171,7 +175,7 @@ p #321810
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    border-bottom: 1px solid #321810;
+    border-bottom: 1px solid #3218106c;
     margin: 12px;
     padding: 12px;
     color: #A66B38;
@@ -183,7 +187,7 @@ p #321810
     display: flex;
     flex-direction: column;
     font-family: "cormorant garamond", serif;
-    
+
 }
 
 .fav {
@@ -204,7 +208,8 @@ p #321810
         font-size: 16px;
         padding-right: 50px;
     }
-    img{
+
+    img {
         width: 10px;
         height: 10px;
     }
@@ -215,11 +220,13 @@ p #321810
     justify-content: space-between;
     align-items: center;
     padding: 60px;
+
     @media (max-width: 600px) {
         display: grid;
         grid-template-columns: 1fr;
         gap: 20px;
     }
+
     img {
         width: 350px;
         height: 350px;
@@ -236,6 +243,7 @@ p #321810
     gap: 10px;
 
     button {
+        width: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -248,6 +256,7 @@ p #321810
         cursor: pointer;
         border: 1px solid #321810;
         font-size: 15px;
+        font-family: "Montserrat", Arial, sans-serif;
 
         img {
             width: 20px;
@@ -258,12 +267,15 @@ p #321810
     h3 {
         color: #705C52;
         font-size: 20px;
+        font-family: "Inter", serif;
+        font-weight: 400;
     }
 
     h2 {
         color: #2E1A14;
         font-size: 22px;
         font-weight: 600;
+        font-family: "Montserrat", Arial, sans-serif;
     }
 }
 
@@ -292,7 +304,7 @@ p #321810
         font-size: 20px;
         max-width: 500px;
         margin-bottom: 20px;
-        font-weight: lighter;
+        font-weight: 500;
         color: #ffffffb0;
     }
 
@@ -328,4 +340,3 @@ p #321810
         padding: 160px;
     }
 }
-

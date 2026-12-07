@@ -62,7 +62,6 @@ $produtos = $conn->query('SELECT p.id_produto, p.codigo, p.nome_produto, p.image
             <h1>Estoque</h1>
             <h4>Acompanhe as unidades e atualize o saldo dos produtos.</h4>
         </div>
-        <hr>
 
         <?php if ($mensagem !== ''): ?>
             <p class="mensagem-admin" role="status"><?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?></p>

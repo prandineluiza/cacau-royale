@@ -87,7 +87,7 @@ $produtos = [
         "nome" => "Bom bom Royale",
         "preco" => 11999,
         "estoque" => 6,
-        "imagem" => "imagens/BomBom.png",
+        "imagem" => "imagens/bombom img.png",
         "status" => "Ativo"
     ],
     (object) [

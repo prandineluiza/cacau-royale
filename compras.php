@@ -76,7 +76,7 @@ $escapar = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QU
                     <h3>R$ <?= number_format((float) $produto['preco'], 2, ',', '.') ?></h3>
                     <?php if ($disponivel): ?>
                         <button class="add-carrinho" data-cart-product data-code="<?= $escapar($produto['codigo']) ?>" data-name="<?= $escapar($produto['nome_produto']) ?>" data-price="<?= $escapar($precoProduto) ?>" data-image="<?= $escapar($imagemProduto) ?>">
-                            Adicionar ao carrinho <img src="imagens/image 64.png" alt="">
+                            Adicionar ao carrinho <img src="imagens/carrinho.png" alt="">
                         </button>
                     <?php else: ?>
                         <button class="add-carrinho" type="button" disabled>Estoque indisponível</button>

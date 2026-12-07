@@ -507,7 +507,7 @@ input[type="range"]::-moz-range-thumb {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 10px;
     max-width: 1120px;
     margin: 24px auto;
     padding: 0 22px;
@@ -665,7 +665,7 @@ input[type="range"]::-moz-range-thumb {
     border-color: #9b7b60;
 }
 
-/* Cards menores e mais espaço entre as duas colunas. */
+/* Cards menores e mais espaï¿½o entre as duas colunas. */
 .lista-estoque {
     width: min(calc(100% - 32px), 1040px);
     padding: 24px;
@@ -707,7 +707,7 @@ input[type="range"]::-moz-range-thumb {
     }
 }
 
-/* Estrutura compacta da lista de estoque conforme a referência. */
+/* Estrutura compacta da lista de estoque conforme a referï¿½ncia. */
 .filtros-estoque {
     max-width: 960px;
     margin: 16px auto 12px;
@@ -1036,7 +1036,7 @@ input[type="range"]::-moz-range-thumb {
     }
 }
 
-/* Informações mais legíveis nos cards de estoque. */
+/* Informaï¿½ï¿½es mais legï¿½veis nos cards de estoque. */
 .lista-estoque .produto-img {
     flex-basis: 56px;
     width: 56px;
@@ -1107,7 +1107,7 @@ input[type="range"]::-moz-range-thumb {
     }
 }
 
-/* Aumento adicional das informações dos cards. */
+/* Aumento adicional das informaï¿½ï¿½es dos cards. */
 .lista-estoque .card-estoque {
     min-height: 200px;
     padding: 22px 20px 16px;
